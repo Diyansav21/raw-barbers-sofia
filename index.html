@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raw Barbers · Бръснарница в Малинова долина, София</title>
+<meta name="description" content="Raw Barbers – бръснарница в ж.к. Малинова долина, София. Подстригване, fade, брада и бръснене. Запази час онлайн за 30 секунди.">
+<meta name="theme-color" content="#141210">
+<link rel="icon" href="images/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ===== Design Tokens (одобрени) ===== */
+:root{
+  --ink:#141210;      /* мастилено черно – фон */
+  --green:#1F3A2E;    /* бутилково зелено – стените */
+  --parch:#EFE4CF;    /* пергамент – логото */
+  --brass:#C49A55;    /* месинг – бутони */
+  --cognac:#8A4B2A;   /* коняк – диванът */
+  --red:#A3272B;      /* бръснарско червено – малки акценти */
+  --ink-2:#1c1916;
+  --line:rgba(239,228,207,.14);
+  --muted:rgba(239,228,207,.68);
+  --radius:12px;
+  --display:'Oswald', 'Arial Narrow', sans-serif;
+  --body:'Lora', Georgia, serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--parch);font-family:var(--body);font-size:17px;line-height:1.55}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,.disp{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.04em;line-height:1.08;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.eyebrow{font-family:var(--display);font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--brass)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;border-radius:10px;border:0;cursor:pointer;
+  font-family:var(--display);font-size:18px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;
+  background:var(--brass);color:var(--ink);transition:background .15s}
+.btn:hover{background:#d3ab68}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--parch);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--parch);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--brass)}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.ph{background:rgba(163,39,43,.25);border:1px dashed var(--red);border-radius:4px;padding:0 4px;font-style:normal} /* [ПОПЪЛНИ] */
+
+/* ===== Header ===== */
+header.top{position:absolute;inset:0 0 auto 0;z-index:5}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--brass)}
+.brand span{font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;font-size:17px}
+.top-phone{font-family:var(--display);letter-spacing:.06em;font-size:15px;text-decoration:none;color:var(--brass)}
+
+/* ===== Hero ===== */
+.hero{position:relative;padding:96px 0 40px;background:
+  radial-gradient(120% 80% at 80% 0%, rgba(31,58,46,.9) 0%, rgba(20,18,16,0) 60%), var(--ink)}
+.hero .wrap{display:grid;gap:32px;align-items:center}
+.hero h1{font-size:clamp(38px,9vw,66px)}
+.hero h1 em{font-style:normal;color:var(--brass)}
+.hero p.lead{font-size:18px;color:var(--muted);margin:16px 0 0;max-width:34ch}
+.proof{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:20px 0 24px;font-size:15px}
+.stars{color:var(--brass);letter-spacing:2px}
+.proof .dot{width:4px;height:4px;border-radius:50%;background:var(--line)}
+.hero .cta-row{display:flex;flex-direction:column;gap:10px;max-width:380px}
+.hero small{color:var(--muted);font-size:14px}
+.arch{position:relative;width:min(100%,380px);margin:0 auto;aspect-ratio:9/15;border-radius:999px 999px 18px 18px;overflow:hidden;
+  border:2px solid var(--brass);box-shadow:0 0 0 8px rgba(196,154,85,.08)}
+.arch video{width:100%;height:100%;object-fit:cover}
+.arch .sound{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(20,18,16,.7);color:var(--parch);cursor:pointer;font-size:18px}
+@media (min-width:880px){
+  .hero{padding:120px 0 72px}
+  .hero .wrap{grid-template-columns:1.1fr .9fr;gap:56px}
+}
+
+/* ===== Strip ===== */
+.strip{border-block:1px solid var(--line);background:var(--green)}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:18px 20px}
+.strip b{display:block;font-family:var(--display);font-weight:500;font-size:18px;letter-spacing:.04em}
+.strip span{font-size:13px;color:var(--muted)}
+
+/* ===== Booking funnel ===== */
+section{padding:64px 0}
+.sec-head{margin-bottom:28px}
+.sec-head h2{font-size:clamp(30px,6vw,44px);margin-top:8px}
+.book{background:var(--ink-2)}
+.book-card{max-width:720px;margin:0 auto;background:var(--ink);border:1px solid var(--line);border-radius:16px;padding:20px}
+@media (min-width:640px){.book-card{padding:32px}}
+.steps{display:flex;gap:6px;margin-bottom:22px}
+.steps li{flex:1;list-style:none;height:4px;border-radius:2px;background:var(--line)}
+.steps li.on{background:var(--brass)}
+.steps{padding:0}
+.step-title{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.step-title h3{font-size:24px}
+.step-title span{font-size:14px;color:var(--muted)}
+.back{background:none;border:0;color:var(--muted);font-family:var(--body);font-size:15px;cursor:pointer;padding:8px 0;margin-bottom:6px}
+.step{display:none}.step.active{display:block}
+
+.svc{display:grid;gap:10px}
+.opt{position:relative;display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:16px;border-radius:var(--radius);
+  border:1px solid var(--line);background:transparent;color:var(--parch);cursor:pointer;font-family:var(--body);font-size:16px}
+.opt:hover{border-color:rgba(196,154,85,.6)}
+.opt[aria-pressed="true"],.opt[aria-checked="true"]{border-color:var(--brass);background:rgba(196,154,85,.08)}
+.opt .name{font-family:var(--display);text-transform:uppercase;letter-spacing:.04em;font-size:18px;font-weight:500}
+.opt .meta{font-size:14px;color:var(--muted)}
+.opt .price{margin-left:auto;font-family:var(--display);font-size:22px;color:var(--brass);white-space:nowrap}
+.opt .price s{font-size:14px;color:var(--muted);margin-right:6px}
+.opt.popular{border-color:var(--brass)}
+.badge{position:absolute;top:-10px;left:14px;background:var(--red);color:var(--parch);font-family:var(--display);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:4px}
+details.more{margin-top:6px}
+details.more summary{cursor:pointer;color:var(--muted);font-size:15px;padding:10px 0}
+details.more .svc{margin-top:6px}
+
+.bump{margin-top:18px;padding:16px;border-radius:var(--radius);background:var(--green);border:1px dashed rgba(196,154,85,.6)}
+.bump h4{margin:0 0 10px;font-family:var(--display);font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:15px;color:var(--brass)}
+.bump label{display:flex;gap:12px;align-items:center;padding:10px 0;cursor:pointer;font-size:16px}
+.bump label + label{border-top:1px solid var(--line)}
+.bump input{width:22px;height:22px;accent-color:var(--brass);flex:none}
+.bump .p{margin-left:auto;font-family:var(--display);color:var(--brass);white-space:nowrap}
+
+.total{display:flex;justify-content:space-between;align-items:center;margin:20px 0 14px;padding-top:16px;border-top:1px solid var(--line)}
+.total b{font-family:var(--display);font-size:26px;font-weight:500}
+
+.barbers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.barber{flex-direction:column;text-align:center;padding:12px 6px;gap:8px;min-width:0}
+.barber .meta{overflow-wrap:anywhere}
+.barber .meta .ph{font-size:11px}
+.barber img,.barber .any{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--line)}
+.barber .any{display:grid;place-items:center;background:transparent;color:var(--brass)}
+.barber .any svg{width:28px;height:28px}
+.barber[aria-pressed="true"] img,.barber[aria-pressed="true"] .any{border-color:var(--brass)}
+.barber .name{font-size:16px}
+.barber .meta{font-size:12px;line-height:1.3}
+.cal{margin:22px 0 16px;padding:16px 8px 12px;border-radius:14px;background:var(--green);border:1px solid rgba(196,154,85,.35)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px 12px}
+.cal-head b{font-family:var(--display);font-weight:500;font-size:20px;letter-spacing:.08em;text-transform:uppercase}
+.cal-nav{display:flex;gap:6px}
+.cal-nav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(239,228,207,.25);background:transparent;color:var(--parch);cursor:pointer;display:grid;place-items:center}
+.cal-nav button:disabled{opacity:.25;cursor:default}
+.cal-nav svg{width:18px;height:18px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal-wd{font-family:var(--display);font-size:12px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;padding-bottom:6px}
+.day{display:flex;flex-direction:column;align-items:center;gap:5px;padding:4px 0 6px;border:0;background:none;color:var(--parch);cursor:pointer;font-family:var(--display)}
+.day{min-width:0}
+.day .n{width:100%;max-width:42px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:19px;font-weight:500;border:1px solid transparent;transition:background .15s}
+.day:hover .n{border-color:rgba(196,154,85,.6)}
+.day .dots{display:flex;gap:3px;height:5px}
+.day .dots i{width:5px;height:5px;border-radius:50%;background:var(--brass)}
+.day .dots i.off{background:rgba(239,228,207,.18)}
+.day.today .n{border-color:rgba(239,228,207,.35)}
+.day[aria-pressed="true"] .n{background:var(--brass);color:var(--ink);border-color:var(--brass)}
+.day:disabled{cursor:default;opacity:.28}
+.day:disabled .n{border-color:transparent}
+.cal-sel{margin:10px 4px 0;padding-top:12px;border-top:1px solid rgba(239,228,207,.14);font-size:15px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cal-sel b{font-family:var(--display);font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.cal-sel span{color:var(--muted)}
+.cal-legend{display:flex;gap:6px;align-items:center}
+.cal-legend i{width:5px;height:5px;border-radius:50%;background:var(--brass);display:inline-block}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (min-width:640px){.slots{grid-template-columns:repeat(6,1fr)}}
+.slot{min-height:48px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--parch);font-family:var(--display);font-size:17px;cursor:pointer}
+.slot:hover{border-color:var(--brass)}
+.slot[aria-pressed="true"]{background:var(--brass);color:var(--ink);border-color:var(--brass)}
+.slot:disabled{opacity:.25;text-decoration:line-through;cursor:not-allowed}
+.hint{font-size:14px;color:var(--muted);margin:10px 0 0}
+.empty{grid-column:1/-1;color:var(--muted);font-size:15px;padding:12px 0}
+
+.field{margin-bottom:18px}
+.field label{display:block;font-family:var(--display);letter-spacing:.06em;text-transform:uppercase;font-size:14px;margin-bottom:6px}
+.field .help{display:block;font-size:14px;color:var(--muted);margin:-2px 0 6px}
+.field input,.field textarea{width:100%;min-height:52px;padding:12px 14px;border-radius:10px;border:1px solid rgba(239,228,207,.3);background:#0f0d0c;color:var(--parch);font:inherit;font-size:17px}
+.field textarea{min-height:88px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--brass);outline:none}
+.field .err{display:none;color:#ff9b8f;font-size:14px;margin-top:6px}
+.field.invalid input{border-color:#ff9b8f}
+.field.invalid .err{display:block}
+.summary{background:var(--green);border-radius:var(--radius);padding:16px;margin-bottom:20px;font-size:15px}
+.summary div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.summary div span:first-child{color:var(--muted)}
+
+.done{text-align:center}
+.done .tick{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:var(--brass);color:var(--ink);display:grid;place-items:center;font-size:32px}
+.done h3{font-size:30px;margin-bottom:8px}
+.done .summary{text-align:left;margin-top:20px}
+.done .actions{display:grid;gap:10px;margin:18px 0}
+@media (min-width:640px){.done .actions{grid-template-columns:1fr 1fr 1fr}}
+.policy{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;text-align:left}
+
+.rev-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.reviews{display:grid;gap:14px}
+@media (min-width:880px){.reviews{grid-template-columns:repeat(3,1fr)}}
+.rev{margin:0;border-radius:16px;background:var(--ink-2);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.rev > img,.rev-pics{width:100%;aspect-ratio:4/5;border-bottom:1px solid var(--line)}
+.rev > img,.rev-pics img{object-fit:cover;object-position:50% 60%}
+.rev-pics{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
+.rev-pics img{width:100%;height:100%;min-height:0}
+.rev-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.rev figcaption{display:flex;align-items:center;gap:12px}
+.rev .av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--green);border:1px solid var(--brass);color:var(--brass);font-family:var(--display);font-size:18px;letter-spacing:0}
+.rev figcaption small{display:block;font-family:var(--body);text-transform:none;letter-spacing:0;font-size:13px;color:var(--muted)}
+.rev blockquote{margin:0;font-size:17px;font-style:italic;line-height:1.5}
+.rev figcaption{margin-top:auto;font-family:var(--display);letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--brass)}
+/* ===== Gallery ===== */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.gallery img{width:100%;height:100%;object-fit:cover;border-radius:10px;aspect-ratio:4/5}
+@media (min-width:880px){.gallery{grid-template-columns:repeat(4,1fr)}.gallery img:first-child{grid-column:span 2;grid-row:span 2}}
+
+/* ===== Team ===== */
+.team{display:grid;gap:16px}
+@media (min-width:720px){.team{grid-template-columns:1fr 1fr}}
+.member{display:flex;gap:16px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--ink-2)}
+.member img{width:104px;height:130px;object-fit:cover;object-position:40% 20%;border-radius:60px 60px 10px 10px;border:1px solid var(--brass)}
+.member h3{font-size:24px}
+.member p{margin:6px 0 10px;color:var(--muted);font-size:15px}
+.member a{font-family:var(--display);letter-spacing:.06em;color:var(--brass);text-decoration:none}
+.story{display:grid;gap:24px;align-items:center;margin-top:40px}
+.story img{border-radius:16px;aspect-ratio:4/5;object-fit:cover;width:100%}
+@media (min-width:880px){.story{grid-template-columns:1fr 1fr;gap:48px}}
+.story p{color:var(--muted)}
+
+/* ===== Visit ===== */
+.visit{background:var(--green)}
+.visit .grid{display:grid;gap:24px}
+@media (min-width:880px){.visit .grid{grid-template-columns:1fr 1.2fr}}
+.visit dl{margin:0}
+.visit dt{font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--brass);margin-top:18px}
+.visit dd{margin:4px 0 0}
+.map{width:100%;min-height:320px;border:0;border-radius:16px;filter:grayscale(.3) contrast(1.05)}
+footer{padding:32px 0 120px;text-align:center;color:var(--muted);font-size:14px}
+footer img{width:72px;margin:0 auto 10px;border-radius:50%}
+@media (min-width:880px){footer{padding-bottom:40px}}
+
+/* ===== Sticky mobile CTA ===== */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(20,18,16,.94);border-top:1px solid var(--line);display:flex;gap:10px;transition:transform .2s}
+.sticky.hide{transform:translateY(110%)}
+.sticky .btn{flex:1}
+.sticky .call,.sticky .ask{flex:0 0 54px;padding:0;background:transparent;border:1px solid var(--line);color:var(--parch);font-size:22px}
+@media (min-width:880px){.sticky{display:none}}
+
+/* ===== AI асистент (демо) ===== */
+.chat-btn{display:none;position:fixed;right:16px;bottom:24px;z-index:21;height:48px;padding:0 16px;border-radius:24px;border:1px solid var(--brass);background:var(--green);color:var(--parch);font-family:var(--display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;font-size:14px}
+@media (min-width:880px){.chat-btn{display:block}}
+.chat{position:fixed;right:12px;left:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:22;max-width:380px;margin-left:auto;background:var(--ink);border:1px solid var(--brass);border-radius:16px;display:none;flex-direction:column;max-height:65vh}
+@media (min-width:880px){.chat{bottom:84px;left:auto;width:380px}}
+.chat.open{display:flex}
+.chat header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--display);letter-spacing:.06em;text-transform:uppercase}
+.chat header button{background:none;border:0;color:var(--parch);font-size:22px;cursor:pointer;width:40px;height:40px}
+.chat .log{padding:14px 16px;overflow:auto;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.msg{padding:10px 12px;border-radius:12px;max-width:88%}
+.msg.bot{background:var(--green);align-self:flex-start}
+.msg.me{background:var(--cognac);align-self:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 14px}
+.chips button{border:1px solid var(--line);background:transparent;color:var(--parch);border-radius:16px;padding:8px 12px;font-family:var(--body);font-size:14px;cursor:pointer}
+.chips button:hover{border-color:var(--brass)}
+.chat form{display:flex;gap:8px;padding:0 12px 12px}
+.chat form input{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#0f0d0c;color:var(--parch);padding:0 12px;font:inherit;font-size:16px}
+.chat form button{min-height:44px;padding:0 14px;font-size:14px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="images/logo.jpg" alt=""><span>Raw Barbers</span></a>
+    <a class="top-phone" href="tel:+359877259332">0877 259 332</a>
+  </div>
+</header>
+
+<!-- ===== 1. ABOVE THE FOLD ===== -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Cuts · Shave · Style</div>
+      <h1 style="margin-top:12px">Прецизен fade и брада <em>в Малинова долина</em></h1>
+      <p class="lead">Бръснарница с характер: класическо бръснене с гореща кърпа, кожени кресла и майстори, които не бързат.</p>
+      <div class="proof" id="proof"></div>
+      <div class="cta-row">
+        <a class="btn" href="#book" data-track="hero_cta" id="heroCta">Запази час за 30 сек.</a>
+      </div>
+    </div>
+    <div class="arch">
+      <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="images/video-poster.jpg" aria-label="Видео от откриването на Raw Barbers">
+        <source src="images/video-web.mp4" type="video/mp4">
+      </video>
+      <button class="sound" id="soundBtn" aria-label="Пусни звука">🔈</button>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div><b>10:00–20:00</b><span>всеки ден</span></div>
+    <div><b>Абуди и Сашко</b><span>твоите бръснари</span></div>
+    <div><b>Ул. Е. Генов 24</b><span>Малинова долина</span></div>
+  </div>
+</div>
+
+<!-- ===== 2–5. BOOKING FUNNEL ===== -->
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="sec-head" style="text-align:center">
+      <div class="eyebrow">Онлайн записване</div>
+      <h2>Запази своя час</h2>
+    </div>
+
+    <div class="book-card" aria-live="polite">
+      <ul class="steps" aria-hidden="true"><li></li><li></li><li></li><li></li></ul>
+
+      <!-- Стъпка 1: Услуга -->
+      <div class="step active" data-step="1">
+        <div class="step-title"><h3>1. Избери услуга</h3><span>Стъпка 1 от 3</span></div>
+        <div class="svc" id="svcMain"></div>
+        <details class="more"><summary>Още услуги</summary><div class="svc" id="svcMore"></div></details>
+        <div class="bump" id="bump" hidden>
+          <h4>Добави към посещението</h4>
+          <div id="addons"></div>
+        </div>
+        <div class="total"><span>Общо</span><b id="total1">—</b></div>
+        <button class="btn block" id="to2" disabled>Избери час →</button>
+      </div>
+
+      <!-- Стъпка 2: Бръснар и час -->
+      <div class="step" data-step="2">
+        <button class="back" data-back="1">← Назад към услугите</button>
+        <div class="step-title"><h3>2. Бръснар и час</h3><span>Стъпка 2 от 3</span></div>
+        <div class="barbers" id="barbers"></div>
+        <div class="cal">
+          <div class="cal-head"><b id="calTitle"></b>
+            <div class="cal-nav">
+              <button type="button" id="calPrev" aria-label="Предишна седмица"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button type="button" id="calNext" aria-label="Следваща седмица"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <div class="cal-grid" id="calGrid" role="group" aria-label="Избери ден"></div>
+          <div class="cal-sel" id="calSel"></div>
+        </div>
+        <div class="slots" id="slots" role="group" aria-label="Свободни часове"></div>
+        
+        <button class="btn block" id="to3" disabled style="margin-top:18px">Продължи →</button>
+      </div>
+
+      <!-- Стъпка 3: Данни -->
+      <div class="step" data-step="3">
+        <button class="back" data-back="2">← Назад към часовете</button>
+        <div class="step-title"><h3>3. Потвърди</h3><span>Стъпка 3 от 3</span></div>
+        <div class="summary" id="sum3"></div>
+        <form id="form" novalidate>
+          <div class="field" id="fName">
+            <label for="name">Име</label>
+            <input id="name" name="name" autocomplete="given-name" required>
+            <div class="err">Напиши името си.</div>
+          </div>
+          <div class="field" id="fPhone">
+            <label for="phone">Телефон</label>
+            <span class="help">За SMS/Viber напомняне преди часа</span>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08X XXX XXXX" required>
+            <div class="err">Въведи валиден телефон, например 0888 123 456.</div>
+          </div>
+          <div class="field">
+            <label for="note">Бележка <span style="text-transform:none;letter-spacing:0;color:var(--muted)">(по желание)</span></label>
+            <textarea id="note" name="note" placeholder="Напр. снимка на прическата ще покажа на място"></textarea>
+          </div>
+          <button class="btn block" type="submit">Потвърди часа</button>
+        </form>
+      </div>
+
+      <!-- Стъпка 4: Благодарим -->
+      <div class="step done" data-step="4">
+        <div class="tick">✓</div>
+        <h3>Часът е запазен!</h3>
+        <p style="color:var(--muted);margin:0" id="doneMsg"></p>
+        <div class="summary" id="sum4"></div>
+        <div class="actions">
+          <a class="btn ghost" id="gcal" target="_blank" rel="noopener">Google Calendar</a>
+          <button class="btn ghost" id="ics">Apple Calendar</button>
+          <a class="btn ghost" id="maps" target="_blank" rel="noopener">Упътване</a>
+        </div>
+        <div class="policy">
+          <b>Промяна или отмяна:</b> с 1 клик от линка в SMS напомнянето, до 2 часа преди часа. Така освобождаваш мястото за друг клиент. Ако закъсняваш с повече от 10 минути, звънни ни.
+          <br><br><button class="btn ghost block" id="again">Запази още един час</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Отзиви (истински, от Google Maps). Снимките са от отзивите в Google; ако не се заредят, се показва снимка от салона ===== -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head rev-head">
+      <div><div class="eyebrow">Какво казват клиентите</div><h2>5,0 в Google от 113 отзива</h2></div>
+      <a class="btn ghost" href="https://maps.google.com/?cid=2124795649255114582" target="_blank" rel="noopener">Всички отзиви</a>
+    </div>
+    <div class="reviews">
+      <figure class="rev"><img src="images/review-stefan.jpg" alt="Снимка от отзива на Стефан Б.: Сашко подстригва клиент" loading="lazy"><div class="rev-body"><div class="stars">★★★★★</div><blockquote>„Най-добрите и усмихнати бръснари в София. Салонът е обзаведен с много вкус и те кара да се чувстваш като у дома си.“</blockquote><figcaption><span class="av">С</span><span>Стефан Б.<small>Отзив в Google</small></span></figcaption></div></figure>
+      <figure class="rev"><div class="rev-pics"><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLdgeZkO0nkogn2E-a8C21sTrDCBdQ8RNyU6yS3L8jsIXjIqCW5XI5UFhCYtVgz48U0aFquAHQUC4y1TcE436XydvnIwi_-RVLMWGg9ONKKxyrLLMJ20e_22EZaFCxBDv1EaHwYrs4Ft4yr7=w500-h750-p-k-no" alt="Снимка 1 от отзива на Марио Г." loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='images/abudi.jpg'"><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLdTRgYTVXgodncu_yRvtI7SqHFZuH9qIxjCWD1Jz5uNLHJPNGD2YhkNMQeS9TKcn15USDhHxhjNntefbc3gnCmj8xbQw1Gnm3KbcoC4025I0g0o866o5Rz8CNDrw5dh6FoEEkDjehlLOyo=w500-h750-p-k-no" alt="Снимка 2 от отзива на Марио Г." loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='images/studio-1.jpg'"></div><div class="rev-body"><div class="stars">★★★★★</div><blockquote>„Нов салон със страхотен интериор и обслужване! Барберите са с години опит и внимание към клиента.“</blockquote><figcaption><span class="av">М</span><span>Марио Г.<small>Отзив в Google</small></span></figcaption></div></figure>
+      <figure class="rev"><img src="images/review-umut.jpg" alt="Снимка от отзива на Умут Б. в бръснарското кресло" loading="lazy"><div class="rev-body"><div class="stars">★★★★★</div><blockquote>„Номер 1 място за подстрижка в Студентски град! Учтиви и кадърни!“</blockquote><figcaption><span class="av">У</span><span>Умут Б.<small>Отзив в Google</small></span></figcaption></div></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Салонът ===== -->
+<section id="salon">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Салонът</div>
+      <h2>Нашият интериор</h2>
+    </div>
+    <div class="gallery">
+      <img src="images/studio-1.jpg" alt="Огледало в арка с месингово осветление" loading="lazy">
+      <img src="images/studio-4.jpg" alt="Изглед към целия салон" loading="lazy">
+      <img src="images/studio-3.jpg" alt="Кът с кожен диван и ретро телефон" loading="lazy">
+      <img src="images/studio-6.jpg" alt="Бръснарски кресла и шарен килим" loading="lazy">
+      <img src="images/studio-2.jpg" alt="Две бръснарски кресла" loading="lazy">
+      <img src="images/studio-5.jpg" alt="Чакалня с кожен диван и бордо завеси" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ===== Екипът ===== -->
+<section id="team" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Майсторите</div>
+      <h2>Кой ще те подстриже</h2>
+    </div>
+    <div class="team" id="teamList"></div>
+    <div class="story">
+      <img src="images/ekip.jpg" alt="Екипът на Raw Barbers на откриването" loading="lazy">
+      <div>
+        <div class="eyebrow">Since 2026</div>
+        <h2 style="font-size:clamp(28px,5vw,40px);margin:8px 0 14px">Отворихме врати в Малинова долина</h2>
+        <p>Raw Barbers е място, където подстрижката е ритуал: гореща кърпа, остър бръснач и спокойствие. Ела с приятел, седни на кожения диван и остави останалото на нас.</p>
+        <a class="btn" href="#book" style="margin-top:8px">Запази час</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Как да ни намериш ===== -->
+<section class="visit" id="visit">
+  <div class="wrap grid">
+    <div>
+      <div class="eyebrow">Как да ни намериш</div>
+      <h2 style="font-size:clamp(30px,6vw,44px);margin-top:8px">Raw Barbers Sofia</h2>
+      <dl>
+        <dt>Адрес</dt><dd>ул. „Едуард Генов“ 24, ж.к. Малинова долина, 1734 София</dd>
+        <dt>Работно време</dt><dd>Понеделник – Неделя, 10:00 – 20:00</dd>
+        <dt>Телефон</dt><dd><a href="tel:+359877259332">Абуди: 0877 259 332</a><br><a href="tel:+359885745046">Сашко: 0885 745 046</a></dd>
+        <dt>Паркиране</dt><dd><i class="ph">[ПОПЪЛНИ]</i></dd>
+        <dt>Instagram</dt><dd><a href="https://www.instagram.com/rawbarbers.sofia/" target="_blank" rel="noopener">@rawbarbers.sofia</a></dd>
+      </dl>
+      <a class="btn" href="#book" style="margin-top:24px">Запази час</a>
+    </div>
+    <iframe class="map" title="Карта до Raw Barbers" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q=%D1%83%D0%BB.%20%D0%95%D0%B4%D1%83%D0%B0%D1%80%D0%B4%20%D0%93%D0%B5%D0%BD%D0%BE%D0%B2%2024%2C%201734%20%D0%A1%D0%BE%D1%84%D0%B8%D1%8F&output=embed"></iframe>
+  </div>
+</section>
+
+<footer>
+  <img src="images/logo.jpg" alt="Raw Barbers лого" loading="lazy">
+  Raw Barbers · Cuts & Shave · Since 2026<br>ул. „Едуард Генов“ 24, София
+</footer>
+
+<!-- Sticky CTA (мобилен) -->
+<div class="sticky hide" id="sticky">
+  <a class="btn call" href="tel:+359877259332" aria-label="Обади се">☎</a>
+  <a class="btn" href="#book" data-track="sticky_cta">Запази час</a>
+  <button class="btn ask" id="chatBtn2" aria-label="Задай въпрос" aria-controls="chat">💬</button>
+</div>
+
+<!-- AI асистент (ДЕМО интерфейс – отговорите са зададени предварително) -->
+<button class="chat-btn" id="chatBtn" aria-expanded="false" aria-controls="chat">💬 Въпрос?</button>
+<div class="chat" id="chat" role="dialog" aria-label="Асистент на Raw Barbers">
+  <header><span>Асистент Raw Barbers</span><button id="chatClose" aria-label="Затвори">×</button></header>
+  <div class="log" id="chatLog"></div>
+  <div class="chips" id="chatChips"></div>
+  <form id="chatForm"><input id="chatInput" placeholder="Напиши въпрос…" aria-label="Въпрос"><button class="btn" type="submit">Прати</button></form>
+</div>
+
+<script>
+/* =====================================================================
+   НАСТРОЙКИ НА САЛОНА
+   ⚠ ДЕМО ЦЕНИ И ВРЕМЕТРАЕНЕ – измислени за примера, потвърди ги със салона!
+   ===================================================================== */
+const CONFIG = {
+  name: 'Raw Barbers',
+  address: 'ул. „Едуард Генов“ 24, ж.к. Малинова долина, 1734 София',
+  open: '10:00', close: '20:00', slotStep: 30,           // минути
+  google: { rating: '5,0', reviews: 113, url: 'https://maps.google.com/?cid=2124795649255114582' },   // от Google Maps, проверено на 02.12.2026
+  services: [
+    // id, име, мин., цена в €, main = показва се горе
+    { id:'cut',   name:'Мъжко подстригване',        desc:'Ножица и машинка, измиване, стайлинг', min:30, price:18, main:true },
+    { id:'fade',  name:'Подстригване с преливане',  desc:'Fade / skin fade, оформяне с бръснач',  min:45, price:22, main:true },
+    { id:'combo', name:'Подстригване + брада',      desc:'Пълната визия с гореща кърпа',          min:60, price:30, old:36, main:true, popular:true },
+    { id:'beard', name:'Оформяне на брада',         desc:'Контур с бръснач, масло',               min:30, price:14, main:true },
+    { id:'kids',  name:'Подстригване на деца',      desc:'До 12 години',                          min:30, price:14, main:true },
+    { id:'shave', name:'Класическо бръснене',       desc:'Бръснач, гореща кърпа, балсам',         min:30, price:16 },
+    { id:'army',  name:'Военна подстрижка',         desc:'Машинка, една дължина',                 min:20, price:12 },
+    { id:'color', name:'Боядисване на коса',        desc:'Тониране / камуфлаж на бели коси',      min:45, price:25 },
+    { id:'curl',  name:'Къдрене',                   desc:'Перманентно къдрене',                   min:90, price:45 },
+  ],
+  addons: [
+    { id:'towel', name:'Гореща кърпа',        min:10, price:4 },
+    { id:'mask',  name:'Почистване с черна маска', min:15, price:6 },
+    { id:'wax',   name:'Кола маска (нос и уши)',   min:10, price:5 },
+  ],
+  barbers: [
+    { id:'abudi',  name:'Абуди', photo:'images/abudi-portrait.jpg', avatar:'images/abudi-avatar.jpg',  phone:'+359877259332', spec:null }, // spec: [ПОПЪЛНИ] напр. 'Fade и детски прически'
+    { id:'sashko', name:'Сашко', photo:'images/sashko-portrait.jpg', avatar:'images/sashko-avatar.jpg', phone:'+359885745046', spec:null },
+  ],
+};
+
+/* Тук по-късно ще вържем истинското записване (Google Sheets, Viber, система за резервации и т.н.) */
+async function sendBooking(booking){
+  console.log('ДЕМО записване:', booking);
+  return { ok:true };
+}
+
+/* ===================== помощни ===================== */
+const $ = s => document.querySelector(s);
+const eur = n => n.toFixed(0) + ' €';
+const pad = n => String(n).padStart(2,'0');
+const toMin = t => { const [h,m]=t.split(':').map(Number); return h*60+m; };
+const fromMin = m => pad(Math.floor(m/60))+':'+pad(m%60);
+const DAYS = ['Нд','Пн','Вт','Ср','Чт','Пт','Сб'];
+const DAYS_LONG = ['неделя','понеделник','вторник','сряда','четвъртък','петък','събота'];
+const MONTHS = ['януари','февруари','март','април','май','юни','юли','август','септември','октомври','ноември','декември'];
+const ph = t => `<i class="ph">${t}</i>`;
+
+const state = { service:null, addons:new Set(), barber:'any', day:null, time:null, assigned:null };
+
+/* ===================== Social proof ===================== */
+(function(){
+  const g = CONFIG.google;
+  $('#proof').innerHTML = (g.rating
+    ? `<a href="${g.url}" target="_blank" rel="noopener" style="display:contents;text-decoration:none"><span class="stars">★★★★★</span><span><b>${g.rating}</b> в Google · ${g.reviews} отзива</span></a>`
+    : `<span class="stars">★★★★★</span><span>${ph('[ПОПЪЛНИ рейтинг]')} в Google · ${ph('[ПОПЪЛНИ]')} ревюта</span>`)
+    ;
+})();
+
+/* ===================== Стъпка 1 ===================== */
+function svcBtn(s){
+  return `<button class="opt${s.popular?' popular':''}" data-svc="${s.id}" aria-pressed="false">
+    ${s.popular?'<span class="badge">Най-избиран пакет</span>':''}
+    <span><span class="name">${s.name}</span><br><span class="meta">${s.min} мин · ${s.desc}</span></span>
+    <span class="price">${s.old?`<s>${eur(s.old)}</s>`:''}${eur(s.price)}</span></button>`;
+}
+$('#svcMain').innerHTML = CONFIG.services.filter(s=>s.main).map(svcBtn).join('');
+$('#svcMore').innerHTML = CONFIG.services.filter(s=>!s.main).map(svcBtn).join('');
+$('#addons').innerHTML = CONFIG.addons.map(a=>`<label><input type="checkbox" value="${a.id}"> <span>${a.name} <span class="meta" style="color:var(--muted);font-size:14px">+${a.min} мин</span></span><span class="p">+${eur(a.price)}</span></label>`).join('');
+
+document.querySelectorAll('[data-svc]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-svc]').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');
+  state.service = CONFIG.services.find(s=>s.id===b.dataset.svc);
+  $('#bump').hidden = false;
+  // гореща кърпа вече е включена в пакета
+  const towel = $('#addons input[value="towel"]').closest('label');
+  towel.hidden = state.service.id==='combo' || state.service.id==='shave';
+  if(towel.hidden){ state.addons.delete('towel'); towel.querySelector('input').checked=false; }
+  updateTotal();
+}));
+$('#addons').addEventListener('change',e=>{
+  e.target.checked ? state.addons.add(e.target.value) : state.addons.delete(e.target.value);
+  updateTotal();
+});
+function totals(){
+  if(!state.service) return {price:0,min:0};
+  let price = state.service.price, min = state.service.min;
+  state.addons.forEach(id=>{const a=CONFIG.addons.find(x=>x.id===id); price+=a.price; min+=a.min;});
+  return {price,min};
+}
+function updateTotal(){
+  const t = totals();
+  $('#total1').textContent = state.service ? `${eur(t.price)} · ${t.min} мин` : '—';
+  $('#to2').disabled = !state.service;
+}
+
+/* ===================== Стъпка 2 ===================== */
+$('#barbers').innerHTML =
+  `<button class="opt barber" data-barber="any" aria-pressed="true"><span class="any"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3z"/></svg></span><span class="name">Първи свободен</span><span class="meta">най-бързо</span></button>` +
+  CONFIG.barbers.map(b=>`<button class="opt barber" data-barber="${b.id}" aria-pressed="false"><img src="${b.avatar}" alt=""><span class="name">${b.name}</span><span class="meta">${b.spec||ph('[специалност]')}</span></button>`).join('');
+document.querySelectorAll('[data-barber]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-barber]').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true'); state.barber=b.dataset.barber; state.time=null; if(state.day!==null){ renderCal(); renderSlots(); }
+}));
+
+const days = [];
+const WD = ['Пн','Вт','Ср','Чт','Пт','Сб','Нд'];
+const MONTHS_N = ['Януари','Февруари','Март','Април','Май','Юни','Юли','Август','Септември','Октомври','Ноември','Декември'];
+let calWeek = 0;
+(function(){
+  const now = new Date();
+  for(let i=0;i<14;i++) days.push(new Date(now.getFullYear(),now.getMonth(),now.getDate()+i));
+  $('#calPrev').onclick=()=>{ calWeek--; renderCal(); };
+  $('#calNext').onclick=()=>{ calWeek++; renderCal(); };
+})();
+const sameDay=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+function weekStart(w){ const t=days[0]; const mon=new Date(t.getFullYear(),t.getMonth(),t.getDate()-((t.getDay()+6)%7)); return new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+w*7); }
+const lastWeek = ()=>{ let w=0; while(weekStart(w+1)<=days[days.length-1]) w++; return w; };
+function renderCal(){
+  const start=weekStart(calWeek), cells=[];
+  for(let k=0;k<7;k++){
+    const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+k);
+    const idx=days.findIndex(x=>sameDay(x,d));
+    const free = idx<0 ? 0 : slotList(idx).filter(x=>x.free).length;
+    const total = idx<0?0:slotList(idx).length; const r = total?free/total:0; const level = free===0?0 : r>.66?3 : r>.4?2 : 1;
+    const dots = idx<0||!free ? '' : [1,2,3].map(n=>`<i class="${n<=level?'':'off'}"></i>`).join('');
+    cells.push(`<button type="button" class="day${idx===0?' today':''}" ${idx<0||!free?'disabled':''} data-day="${idx}" aria-pressed="${idx===state.day}" aria-label="${DAYS_LONG[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}${free?', '+free+' свободни часа':', няма свободни'}"><span class="n">${d.getDate()}</span><span class="dots">${dots}</span></button>`);
+  }
+  const end=new Date(start.getFullYear(),start.getMonth(),start.getDate()+6);
+  const mid=new Date(start.getFullYear(),start.getMonth(),start.getDate()+3); $('#calTitle').textContent = `${MONTHS_N[mid.getMonth()]} ${mid.getFullYear()}`;
+  $('#calGrid').innerHTML = WD.map(w=>`<div class="cal-wd">${w}</div>`).join('') + cells.join('');
+  $('#calGrid').querySelectorAll('.day:not([disabled])').forEach(b=>b.onclick=()=>selectDay(+b.dataset.day));
+  $('#calPrev').disabled = calWeek<=0; $('#calNext').disabled = calWeek>=lastWeek();
+  updateSel();
+}
+function updateSel(){
+  if(state.day===null){ $('#calSel').innerHTML='<span>Избери ден</span>'; return; }
+  const d=days[state.day], free=slotList(state.day).filter(x=>x.free).length;
+  const label = state.day===0?'Днес':state.day===1?'Утре':DAYS_LONG[d.getDay()];
+  $('#calSel').innerHTML = `<b>${label}, ${d.getDate()} ${MONTHS[d.getMonth()]}</b><span>${free} свободни часа · ${totals().min} мин</span>`;
+}
+function selectDay(i){
+  state.day=i; state.time=null;
+  const d=days[i]; const st=weekStart(0); calWeek=Math.floor((d-st)/(7*864e5)+0.01);
+  renderCal(); renderSlots();
+}
+
+// ДЕМО заетост – псевдо-случайни заети часове. По-късно идва от истинския календар.
+function busy(barberId, dayIdx, startMin){
+  const d = days[dayIdx]; const key = `${barberId}${d.getDate()}${d.getMonth()}${startMin}`;
+  let h=0; for(const c of key) h=(h*31+c.charCodeAt(0))>>>0;
+  return h%100 < 38;
+}
+function freeFor(barberId, dayIdx, start, dur){
+  for(let m=start;m<start+dur;m+=CONFIG.slotStep) if(busy(barberId,dayIdx,m - (m-toMin(CONFIG.open))%CONFIG.slotStep)) return false;
+  return true;
+}
+function firstOpenDay(){ const i=days.findIndex((_,k)=>slotList(k).some(x=>x.free)); return i<0?0:i; }
+function slotList(dayIdx){
+  const dur = totals().min, open=toMin(CONFIG.open), close=toMin(CONFIG.close);
+  const now = new Date(); const nowMin = now.getHours()*60+now.getMinutes()+30;
+  const ids = state.barber==='any' ? CONFIG.barbers.map(b=>b.id) : [state.barber];
+  const out=[];
+  for(let m=open; m+dur<=close; m+=CONFIG.slotStep){
+    if(dayIdx===0 && m<nowMin) continue;
+    out.push({ m, free: ids.some(id=>freeFor(id,dayIdx,m,dur)) });
+  }
+  return out;
+}
+function renderSlots(){
+  const box = $('#slots'); $('#to3').disabled = true;
+  if(state.day===null){ box.innerHTML=''; return; }
+  const dur = totals().min, ids = state.barber==='any' ? CONFIG.barbers.map(b=>b.id) : [state.barber];
+  const list = slotList(state.day);
+  box.innerHTML = list.map(x=>`<button class="slot" data-time="${x.m}" ${x.free?'':'disabled'} aria-pressed="false">${fromMin(x.m)}</button>`).join('')
+    || '<div class="empty">Няма свободни часове за този ден. Избери друг.</div>';
+  box.querySelectorAll('.slot:not([disabled])').forEach(b=>b.addEventListener('click',()=>{
+    box.querySelectorAll('.slot').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true'); state.time=+b.dataset.time;
+    state.assigned = state.barber==='any' ? ids.find(id=>freeFor(id,state.day,state.time,dur)) : state.barber;
+    $('#to3').disabled=false;
+  }));
+}
+
+/* ===================== Навигация между стъпките ===================== */
+function go(n){
+  document.querySelectorAll('.step').forEach(s=>s.classList.toggle('active', +s.dataset.step===n));
+  document.querySelectorAll('.steps li').forEach((li,i)=>li.classList.toggle('on', i<n));
+  $('#book').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  if(n===2){ if(state.day===null || !slotList(state.day).some(x=>x.free)) selectDay(firstOpenDay()); else { renderCal(); renderSlots(); } }
+  if(n===3) $('#sum3').innerHTML = summaryHTML();
+}
+$('#to2').onclick=()=>go(2);
+$('#to3').onclick=()=>go(3);
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>go(+b.dataset.back));
+document.querySelectorAll('.steps li')[0].classList.add('on');
+
+function barberName(){ return CONFIG.barbers.find(b=>b.id===state.assigned).name; }
+function dateText(){ const d=days[state.day]; return `${DAYS_LONG[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]}`; }
+function summaryHTML(){
+  const t=totals(); const add=[...state.addons].map(id=>CONFIG.addons.find(a=>a.id===id).name);
+  return `<div><span>Услуга</span><span>${state.service.name}${add.length?' + '+add.join(', '):''}</span></div>
+    <div><span>Бръснар</span><span>${barberName()}${state.barber==='any'?' (първи свободен)':''}</span></div>
+    <div><span>Кога</span><span>${dateText()}, ${fromMin(state.time)}</span></div>
+    <div><span>Времетраене</span><span>${t.min} мин</span></div>
+    <div><span>Цена</span><span><b>${eur(t.price)}</b></span></div>`;
+}
+
+/* ===================== Стъпка 3: форма ===================== */
+const phoneOk = v => /^(\+?359|0)8[789]\d{7}$/.test(v.replace(/[\s\-()]/g,''));
+$('#form').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const name=$('#name').value.trim(), phone=$('#phone').value.trim();
+  $('#fName').classList.toggle('invalid', !name);
+  $('#fPhone').classList.toggle('invalid', !phoneOk(phone));
+  if(!name){ $('#name').focus(); return; }
+  if(!phoneOk(phone)){ $('#phone').focus(); return; }
+  const d=days[state.day]; const t=totals();
+  const booking = { service:state.service.name, addons:[...state.addons], barber:barberName(),
+    date:`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, time:fromMin(state.time),
+    duration:t.min, price:t.price, name, phone, note:$('#note').value.trim() };
+  await sendBooking(booking);
+  showDone(booking, name);
+});
+['name','phone'].forEach(id=>$('#'+id).addEventListener('input',()=>$('#'+id).closest('.field').classList.remove('invalid')));
+
+/* ===================== Стъпка 4: Благодарим ===================== */
+function showDone(b, name){
+  $('#doneMsg').textContent = `Благодарим, ${name}! Ще получиш напомняне по SMS/Viber 24 часа и 2 часа преди часа.`;
+  $('#sum4').innerHTML = summaryHTML();
+  const d=days[state.day]; const s=state.time, e=s+totals().min;
+  const stamp = m => `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(Math.floor(m/60))}${pad(m%60)}00`;
+  const title = `${b.service} – Raw Barbers`;
+  const details = `Бръснар: ${b.barber}. Цена: ${b.price} €. Промяна: 0877 259 332`;
+  $('#gcal').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${stamp(s)}/${stamp(e)}&ctz=Europe/Sofia&details=${encodeURIComponent(details)}&location=${encodeURIComponent(CONFIG.address)}`;
+  $('#ics').onclick = ()=>{
+    const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Raw Barbers//BG','BEGIN:VEVENT',
+      `UID:${Date.now()}@rawbarbers`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').split('.')[0]}Z`,
+      `DTSTART;TZID=Europe/Sofia:${stamp(s)}`,`DTEND;TZID=Europe/Sofia:${stamp(e)}`,
+      `SUMMARY:${title}`,`DESCRIPTION:${details}`,`LOCATION:${CONFIG.address.replace(/,/g,'\\,')}`,
+      'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Час в Raw Barbers','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); a.download='raw-barbers.ics'; a.click();
+  };
+  $('#maps').href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(CONFIG.address)}`;
+  go(4);
+}
+$('#again').onclick=()=>{ state.time=null; $('#form').reset(); go(1); };
+
+/* ===================== Екип ===================== */
+$('#teamList').innerHTML = CONFIG.barbers.map(b=>`<div class="member"><img src="${b.photo}" alt="${b.name}, бръснар в Raw Barbers" loading="lazy"><div><h3>${b.name}</h3><p>${b.spec||ph('[ПОПЪЛНИ специалност и опит]')}</p><a href="#book" data-pick="${b.id}">Запази при ${b.name} →</a></div></div>`).join('');
+document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{ $(`[data-barber="${a.dataset.pick}"]`).click(); }));
+
+/* ===================== Видео ===================== */
+const vid=$('#heroVideo');
+$('#soundBtn').onclick=()=>{ vid.muted=!vid.muted; $('#soundBtn').textContent=vid.muted?'🔈':'🔊'; $('#soundBtn').setAttribute('aria-label',vid.muted?'Пусни звука':'Спри звука'); };
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){ vid.removeAttribute('autoplay'); vid.pause(); }
+
+/* ===================== Sticky CTA – скрива се, когато фунията се вижда ===================== */
+const vis={hero:true,book:false};
+const upd=()=>$('#sticky').classList.toggle('hide', (vis.hero||vis.book) && !$('#chat').classList.contains('open'));
+new IntersectionObserver(([en])=>{vis.hero=en.isIntersecting;upd();}).observe($('#heroCta'));
+new IntersectionObserver(([en])=>{vis.book=en.isIntersecting;upd();},{threshold:.15}).observe($('#book'));
+
+/* ===================== AI асистент (ДЕМО) ===================== */
+const FAQ = [
+  { q:'Цени', k:/цен|колко струва|лева|евро|€/i, a:()=> 'Подстригване 18 €, Fade 22 €, брада 14 €, пакет подстригване + брада 30 €. Да ти покажа ли свободните часове?' },
+  { q:'Работно време', k:/време|отворен|часа работ|кога/i, a:()=> 'Работим всеки ден от 10:00 до 20:00, само с предварително записан час.' },
+  { q:'Паркиране', k:/паркир|кола|паркинг/i, a:()=> 'Информацията за паркиране предстои да бъде добавена [ПОПЪЛНИ].' },
+  { q:'Къде сте?', k:/къде|адрес|намир|упътв/i, a:()=> 'ул. „Едуард Генов“ 24, ж.к. Малинова долина. Ще ти отворя упътване в Google Maps, ако искаш.' },
+  { q:'Какъв стил да избера?', k:/стил|fade|прическ|препоръч/i, a:()=> 'Ако искаш чист и модерен вид, пробвай Fade (45 мин). За пълна визия най-избиран е пакетът „Подстригване + брада“.' },
+];
+const log=$('#chatLog');
+function say(text, who='bot', book=false){
+  const m=document.createElement('div'); m.className='msg '+who; m.textContent=text;
+  if(book){ const b=document.createElement('a'); b.href='#book'; b.className='btn'; b.style.cssText='min-height:40px;font-size:14px;margin-top:8px;padding:0 14px'; b.textContent='Виж свободни часове'; b.onclick=()=>toggleChat(false); m.append(document.createElement('br'),b); }
+  log.append(m); log.scrollTop=log.scrollHeight;
+}
+function answer(text){
+  say(text,'me');
+  const hit = FAQ.find(f=>f.k.test(text));
+  setTimeout(()=> say(hit?hit.a():'Добър въпрос! Най-бързо ще ти отговорят Абуди (0877 259 332) или Сашко (0885 745 046). Или директно запази час:', 'bot', true), 350);
+}
+$('#chatChips').innerHTML = FAQ.map(f=>`<button type="button">${f.q}</button>`).join('');
+$('#chatChips').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>answer(FAQ[i].q));
+$('#chatForm').onsubmit=e=>{ e.preventDefault(); const v=$('#chatInput').value.trim(); if(v){ answer(v); $('#chatInput').value=''; } };
+function toggleChat(open){ $('#chat').classList.toggle('open',open); $('#chatBtn').setAttribute('aria-expanded',open); upd(); if(open && !log.children.length) say('Здрасти! Аз съм асистентът на Raw Barbers. Питай за цени, стилове, адрес, или запази час.'); }
+$('#chatBtn').onclick=$('#chatBtn2').onclick=()=>toggleChat(!$('#chat').classList.contains('open'));
+$('#chatClose').onclick=()=>toggleChat(false);
+</script>
+</body>
+</html>
