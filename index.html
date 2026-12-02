@@ -37,7 +37,7 @@
   --ink-2:#1c1916;
   --line:rgba(239,228,207,.14);
   --muted:rgba(239,228,207,.68);
-  --radius:12px;
+  --radius:4px;
   --display:'Oswald', 'Arial Narrow', sans-serif;
   --body:'Lora', Georgia, serif;
 }
@@ -49,7 +49,7 @@ a{color:inherit}
 h1,h2,h3{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.04em;line-height:1.08;margin:0}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .eyebrow{font-family:var(--display);font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--brass)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;border-radius:10px;border:0;cursor:pointer;
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;border-radius:3px;border:0;cursor:pointer;
   font-family:var(--display);font-size:18px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;
   background:var(--brass);color:var(--ink);transition:background .15s}
 .btn:hover{background:#d3ab68}
@@ -65,7 +65,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;h
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--brass)}
 .brand span{font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;font-size:17px}
-.top-phone{font-family:var(--display);letter-spacing:.06em;font-size:15px;text-decoration:none;color:var(--brass)}
+.top-phone{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);letter-spacing:.06em;font-size:15px;text-decoration:none;color:var(--brass)}
 
 /* ===== Hero ===== */
 .hero{position:relative;padding:96px 0 40px;background:
@@ -82,7 +82,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;h
 .arch{position:relative;width:min(100%,380px);margin:0 auto;aspect-ratio:9/15;border-radius:999px 999px 18px 18px;overflow:hidden;
   border:2px solid var(--brass);box-shadow:0 0 0 8px rgba(196,154,85,.08)}
 .arch video{width:100%;height:100%;object-fit:cover}
-.arch .sound{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(20,18,16,.7);color:var(--parch);cursor:pointer;font-size:18px}
+.arch .sound{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(20,18,16,.7);color:var(--parch);cursor:pointer;font-size:18px;display:grid;place-items:center}
 @media (min-width:880px){
   .hero{padding:120px 0 72px}
   .hero .wrap{grid-template-columns:1.1fr .9fr;gap:56px}
@@ -99,7 +99,7 @@ section{padding:64px 0}
 .sec-head{margin-bottom:28px}
 .sec-head h2{font-size:clamp(30px,6vw,44px);margin-top:8px}
 .book{background:var(--ink-2)}
-.book-card{max-width:720px;margin:0 auto;background:var(--ink);border:1px solid var(--line);border-radius:16px;padding:20px}
+.book-card{max-width:720px;margin:0 auto;background:var(--ink);border:1px solid var(--line);border-radius:6px;padding:20px}
 @media (min-width:640px){.book-card{padding:32px}}
 .steps{display:flex;gap:6px;margin:0 0 22px;padding:0}
 .steps li{flex:1;list-style:none;height:4px;border-radius:2px;background:var(--line)}
@@ -144,11 +144,11 @@ details.more .svc{margin-top:6px}
 .barber[aria-pressed="true"] img,.barber[aria-pressed="true"] .any{border-color:var(--brass)}
 .barber .name{font-size:16px}
 .barber .meta{font-size:12px;line-height:1.3}
-.cal{margin:22px 0 16px;padding:16px 8px 12px;border-radius:14px;background:var(--green);border:1px solid rgba(196,154,85,.35)}
+.cal{margin:22px 0 16px;padding:16px 8px 12px;border-radius:6px;background:var(--green);border:1px solid rgba(196,154,85,.35)}
 .cal-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px 12px}
 .cal-head b{font-family:var(--display);font-weight:500;font-size:20px;letter-spacing:.08em;text-transform:uppercase}
 .cal-nav{display:flex;gap:6px}
-.cal-nav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(239,228,207,.25);background:transparent;color:var(--parch);cursor:pointer;display:grid;place-items:center}
+.cal-nav button{width:40px;height:40px;border-radius:3px;border:1px solid rgba(239,228,207,.25);background:transparent;color:var(--parch);cursor:pointer;display:grid;place-items:center}
 .cal-nav button:disabled{opacity:.25;cursor:default}
 .cal-nav svg{width:18px;height:18px}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
@@ -169,7 +169,7 @@ details.more .svc{margin-top:6px}
 .cal-sel span{color:var(--muted)}
 .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 @media (min-width:640px){.slots{grid-template-columns:repeat(6,1fr)}}
-.slot{min-height:48px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--parch);font-family:var(--display);font-size:17px;cursor:pointer}
+.slot{min-height:48px;border-radius:3px;border:1px solid var(--line);background:transparent;color:var(--parch);font-family:var(--display);font-size:17px;cursor:pointer}
 .slot:hover{border-color:var(--brass)}
 .slot[aria-pressed="true"]{background:var(--brass);color:var(--ink);border-color:var(--brass)}
 .slot:disabled{opacity:.25;text-decoration:line-through;cursor:not-allowed}
@@ -178,7 +178,7 @@ details.more .svc{margin-top:6px}
 .field{margin-bottom:18px}
 .field label{display:block;font-family:var(--display);letter-spacing:.06em;text-transform:uppercase;font-size:14px;margin-bottom:6px}
 .field .help{display:block;font-size:14px;color:var(--muted);margin:-2px 0 6px}
-.field input,.field textarea{width:100%;min-height:52px;padding:12px 14px;border-radius:10px;border:1px solid rgba(239,228,207,.3);background:#0f0d0c;color:var(--parch);font:inherit;font-size:17px}
+.field input,.field textarea{width:100%;min-height:52px;padding:12px 14px;border-radius:3px;border:1px solid rgba(239,228,207,.3);background:#0f0d0c;color:var(--parch);font:inherit;font-size:17px}
 .field textarea{min-height:88px;resize:vertical}
 .field input:focus,.field textarea:focus{border-color:var(--brass);outline:none}
 .field .err{display:none;color:#ff9b8f;font-size:14px;margin-top:6px}
@@ -202,7 +202,7 @@ details.more .svc{margin-top:6px}
 .rev-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .reviews{display:grid;gap:14px}
 @media (min-width:880px){.reviews{grid-template-columns:repeat(3,1fr)}}
-.rev{margin:0;border-radius:16px;background:var(--ink-2);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.rev{margin:0;border-radius:6px;background:var(--ink-2);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
 .rev > img,.rev-pics{width:100%;aspect-ratio:4/5;border-bottom:1px solid var(--line)}
 .rev > img,.rev-pics img{object-fit:cover;object-position:50% 60%}
 .rev-pics{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
@@ -215,19 +215,19 @@ details.more .svc{margin-top:6px}
 .rev figcaption{margin-top:auto;font-family:var(--display);letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--brass)}
 /* ===== Gallery ===== */
 .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.gallery img{width:100%;height:100%;object-fit:cover;border-radius:10px;aspect-ratio:4/5}
+.gallery img{width:100%;height:100%;object-fit:cover;border-radius:4px;aspect-ratio:4/5}
 @media (min-width:880px){.gallery{grid-template-columns:repeat(4,1fr)}.gallery img:first-child{grid-column:span 2;grid-row:span 2}}
 
 /* ===== Team ===== */
 .team{display:grid;gap:16px}
 @media (min-width:720px){.team{grid-template-columns:1fr 1fr}}
-.member{display:flex;gap:16px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--ink-2)}
-.member img{width:104px;height:130px;object-fit:cover;object-position:40% 20%;border-radius:60px 60px 10px 10px;border:1px solid var(--brass)}
+.member{display:flex;gap:16px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:6px;background:var(--ink-2)}
+.member img{width:104px;height:130px;object-fit:cover;object-position:40% 20%;border-radius:4px;border:1px solid var(--brass)}
 .member h3{font-size:24px}
 .member p{margin:6px 0 10px;color:var(--muted);font-size:15px}
 .member a{font-family:var(--display);letter-spacing:.06em;color:var(--brass);text-decoration:none}
 .story{display:grid;gap:24px;align-items:center;margin-top:40px}
-.story img{border-radius:16px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.story img{border-radius:6px;aspect-ratio:4/5;object-fit:cover;width:100%}
 @media (min-width:880px){.story{grid-template-columns:1fr 1fr;gap:48px}}
 .story p{color:var(--muted)}
 
@@ -238,7 +238,7 @@ details.more .svc{margin-top:6px}
 .visit dl{margin:0}
 .visit dt{font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--brass);margin-top:18px}
 .visit dd{margin:4px 0 0}
-.map{width:100%;min-height:320px;border:0;border-radius:16px;filter:grayscale(.3) contrast(1.05)}
+.map{width:100%;min-height:320px;border:0;border-radius:6px;filter:grayscale(.3) contrast(1.05)}
 footer{padding:32px 0 120px;text-align:center;color:var(--muted);font-size:14px}
 footer img{width:72px;margin:0 auto 10px;border-radius:50%}
 @media (min-width:880px){footer{padding-bottom:40px}}
@@ -252,24 +252,30 @@ footer img{width:72px;margin:0 auto 10px;border-radius:50%}
 @media (min-width:880px){.sticky{display:none}}
 
 /* ===== AI асистент (демо) ===== */
-.chat-btn{display:none;position:fixed;right:16px;bottom:24px;z-index:21;height:48px;padding:0 16px;border-radius:24px;border:1px solid var(--brass);background:var(--green);color:var(--parch);font-family:var(--display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;font-size:14px}
-@media (min-width:880px){.chat-btn{display:block}}
-.chat{position:fixed;right:12px;left:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:22;max-width:380px;margin-left:auto;background:var(--ink);border:1px solid var(--brass);border-radius:16px;display:none;flex-direction:column;max-height:65vh}
+.chat-btn{display:none;position:fixed;right:16px;bottom:24px;z-index:21;height:48px;padding:0 18px;border-radius:3px;border:1px solid var(--brass);background:var(--green);color:var(--parch);font-family:var(--display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;font-size:14px}
+@media (min-width:880px){.chat-btn{display:inline-flex;align-items:center;gap:10px}}
+.chat{position:fixed;right:12px;left:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:22;max-width:380px;margin-left:auto;background:var(--ink);border:1px solid var(--brass);border-radius:6px;display:none;flex-direction:column;max-height:65vh}
 @media (min-width:880px){.chat{bottom:84px;left:auto;width:380px}}
 .chat.open{display:flex}
 .chat header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--display);letter-spacing:.06em;text-transform:uppercase}
 .chat header button{background:none;border:0;color:var(--parch);font-size:22px;cursor:pointer;width:40px;height:40px}
 .chat .log{padding:14px 16px;overflow:auto;display:flex;flex-direction:column;gap:10px;font-size:15px}
-.msg{padding:10px 12px;border-radius:12px;max-width:88%}
+.msg{padding:10px 12px;border-radius:4px;max-width:88%}
 .msg.bot{background:var(--green);align-self:flex-start}
 .msg.me{background:var(--cognac);align-self:flex-end}
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 14px}
-.chips button{border:1px solid var(--line);background:transparent;color:var(--parch);border-radius:16px;padding:8px 12px;font-family:var(--body);font-size:14px;cursor:pointer}
+.chips button{border:1px solid var(--line);background:transparent;color:var(--parch);border-radius:3px;padding:8px 12px;font-family:var(--body);font-size:14px;cursor:pointer}
 .chips button:hover{border-color:var(--brass)}
 .chat form{display:flex;gap:8px;padding:0 12px 12px}
-.chat form input{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#0f0d0c;color:var(--parch);padding:0 12px;font:inherit;font-size:16px}
+.chat form input{flex:1;min-height:44px;border-radius:3px;border:1px solid var(--line);background:#0f0d0c;color:var(--parch);padding:0 12px;font:inherit;font-size:16px}
 .chat form button{min-height:44px;padding:0 14px;font-size:14px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.ic{width:20px;height:20px;flex:none;display:block}
+.arch .sound .ic{width:18px;height:18px}
+.top-phone .ic{width:17px;height:17px}
+.done .tick .ic{width:30px;height:30px}
+.cal-nav button .ic,.chat .ic{width:18px;height:18px}
 </style>
 </head>
 <body>
@@ -277,7 +283,7 @@ footer img{width:72px;margin:0 auto 10px;border-radius:50%}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Raw Barbers – начало"><img src="images/logo-160.jpg" alt="" width="44" height="44"><span>Raw Barbers</span></a>
-    <a class="top-phone" href="tel:+359877259332">0877 259 332</a>
+    <a class="top-phone" href="tel:+359877259332"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>0877 259 332</span></a>
   </div>
 </header>
 
@@ -285,20 +291,19 @@ footer img{width:72px;margin:0 auto 10px;border-radius:50%}
 <section class="hero" id="top">
   <div class="wrap">
     <div>
-      <div class="eyebrow">Cuts · Shave · Style</div>
-      <h1 style="margin-top:12px">Прецизен fade и брада <em>в Малинова долина</em></h1>
-      <p class="lead">Бръснарница с характер: класическо бръснене с гореща кърпа, кожени кресла и майстори, които не бързат.</p>
+      <div class="eyebrow">Бръснарница · Малинова долина</div>
+      <h1 style="margin-top:12px">Добре дошъл в <em>Raw Barbers</em></h1>
+      <p class="lead">Класическо бръснарско занаятчийство в Малинова долина. Подстригване, брада и бръснене с гореща кърпа – спокойно, точно и без бързане.</p>
       <div class="proof" id="proof"></div>
       <div class="cta-row">
-        <a class="btn" href="#book" data-track="hero_cta" id="heroCta">Запази час за 30 сек.</a>
+        <a class="btn" href="#book" data-track="hero_cta" id="heroCta">Запази час</a>
       </div>
     </div>
     <div class="arch">
-      <video id="heroVideo" muted loop playsinline preload="none" poster="images/video-poster.jpg" aria-label="Видео от откриването на Raw Barbers">
-        <source src="images/video-web.webm" type="video/webm">
+      <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="images/video-poster.jpg" aria-label="Видео от откриването на Raw Barbers">
         <source src="images/video-web.mp4" type="video/mp4">
       </video>
-      <button class="sound" id="soundBtn" type="button" aria-label="Пусни звука" aria-pressed="false">🔈</button>
+      <button class="sound" id="soundBtn" type="button" aria-label="Пусни звука" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg></button>
     </div>
   </div>
 </section>
@@ -383,8 +388,8 @@ footer img{width:72px;margin:0 auto 10px;border-radius:50%}
 
       <!-- Стъпка 4: Благодарим -->
       <div class="step done" data-step="4">
-        <div class="tick" aria-hidden="true">✓</div>
-        <h3 tabindex="-1">Почти готово!</h3>
+        <div class="tick" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg></div>
+        <h3 tabindex="-1">Остава една стъпка</h3>
         <p style="color:var(--muted);margin:0" id="doneMsg"></p>
         <div class="confirm">
           <a class="btn block" id="smsBtn">Изпрати потвърждение по SMS</a>
@@ -443,7 +448,7 @@ footer img{width:72px;margin:0 auto 10px;border-radius:50%}
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">Майсторите</div>
-      <h2>Кой ще те подстриже</h2>
+      <h2>Бръснарите</h2>
     </div>
     <div class="team" id="teamList"></div>
     <div class="story">
@@ -485,15 +490,15 @@ footer img{width:72px;margin:0 auto 10px;border-radius:50%}
 
 <!-- Sticky CTA (мобилен) -->
 <div class="sticky hide" id="sticky">
-  <a class="btn call" href="tel:+359877259332" aria-label="Обади се">☎</a>
+  <a class="btn call" href="tel:+359877259332" aria-label="Обади се"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
   <a class="btn" href="#book" data-track="sticky_cta">Запази час</a>
-  <button type="button" class="btn ask" id="chatBtn2" aria-label="Задай въпрос" aria-controls="chat" aria-expanded="false">💬</button>
+  <button type="button" class="btn ask" id="chatBtn2" aria-label="Задай въпрос" aria-controls="chat" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></button>
 </div>
 
 <!-- AI асистент (ДЕМО интерфейс – отговорите са зададени предварително) -->
-<button type="button" class="chat-btn" id="chatBtn" aria-expanded="false" aria-controls="chat">💬 Въпрос?</button>
+<button type="button" class="chat-btn" id="chatBtn" aria-expanded="false" aria-controls="chat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg><span>Въпроси</span></button>
 <div class="chat" id="chat" role="dialog" aria-label="Асистент на Raw Barbers">
-  <header><span>Асистент Raw Barbers</span><button type="button" id="chatClose" aria-label="Затвори">×</button></header>
+  <header><span>Асистент Raw Barbers</span><button type="button" id="chatClose" aria-label="Затвори"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
   <div class="log" id="chatLog"></div>
   <div class="chips" id="chatChips"></div>
   <form id="chatForm"><input id="chatInput" placeholder="Напиши въпрос…" aria-label="Въпрос"><button class="btn" type="submit">Прати</button></form>
@@ -599,7 +604,7 @@ function updateTotal(){
 
 /* ===================== Стъпка 2 ===================== */
 $('#barbers').innerHTML =
-  `<button type="button" class="opt barber" data-barber="any" aria-pressed="true"><span class="any"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3z"/></svg></span><span class="name">Първи свободен</span><span class="meta">най-бързо</span></button>` +
+  `<button type="button" class="opt barber" data-barber="any" aria-pressed="true"><span class="any"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="name">Първи свободен</span><span class="meta">най-бързо</span></button>` +
   CONFIG.barbers.map(b=>`<button type="button" class="opt barber" data-barber="${b.id}" aria-pressed="false"><img src="${b.avatar}" alt=""><span class="name">${b.name}</span><span class="meta">${b.spec||'бръснар'}</span></button>`).join('');
 document.querySelectorAll('[data-barber]').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('[data-barber]').forEach(x=>x.setAttribute('aria-pressed','false'));
@@ -697,7 +702,7 @@ function go(n){
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   $('#book').scrollIntoView({behavior: reduce?'auto':'smooth'});
   const h = document.querySelector(`.step[data-step="${n}"] h3`); if(h) setTimeout(()=>h.focus({preventScroll:true}), reduce?0:350);
-  $('#bookStatus').textContent = ['', 'Стъпка 1 от 3: избери услуга', 'Стъпка 2 от 3: избери бръснар и час', 'Стъпка 3 от 3: твоите данни', 'Почти готово: изпрати потвърждението'][n];
+  $('#bookStatus').textContent = ['', 'Стъпка 1 от 3: избери услуга', 'Стъпка 2 от 3: избери бръснар и час', 'Стъпка 3 от 3: твоите данни', 'Остава една стъпка: изпрати потвърждението'][n];
   if(n===2){ if(state.day===null || !slotList(state.day).some(x=>x.free)) selectDay(firstOpenDay()); else { renderCal(); renderSlots(); } }
   if(n===3) $('#sum3').innerHTML = summaryHTML();
 }
@@ -771,11 +776,15 @@ document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',(
 
 /* ===================== Видео ===================== */
 const vid=$('#heroVideo');
-$('#soundBtn').onclick=()=>{ vid.muted=!vid.muted; if(!vid.muted && vid.paused) vid.play().catch(()=>{}); const b=$('#soundBtn'); b.textContent=vid.muted?'🔈':'🔊'; b.setAttribute('aria-label',vid.muted?'Пусни звука':'Спри звука'); b.setAttribute('aria-pressed',String(!vid.muted)); };
-// Видеото се зарежда и пуска чак когато се вижда на екрана (пести мобилни данни)
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  new IntersectionObserver(([en])=>{ if(en.isIntersecting) vid.play().catch(()=>{}); else if(!vid.paused) vid.pause(); },{threshold:.25}).observe(vid);
-}
+const ICON_OFF='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>', ICON_ON='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+$('#soundBtn').onclick=()=>{ vid.muted=!vid.muted; if(!vid.muted && vid.paused) vid.play().catch(()=>{}); const b=$('#soundBtn'); b.innerHTML=vid.muted?ICON_OFF:ICON_ON; b.setAttribute('aria-label',vid.muted?'Пусни звука':'Спри звука'); b.setAttribute('aria-pressed',String(!vid.muted)); };
+// Видеото върви постоянно в безкраен повтор
+vid.loop = true;
+const keepPlaying = ()=>{ if(vid.paused) vid.play().catch(()=>{}); };
+vid.addEventListener('ended', ()=>{ vid.currentTime=0; keepPlaying(); });
+vid.addEventListener('pause', ()=>{ if(!document.hidden) setTimeout(keepPlaying,200); });
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) keepPlaying(); });
+keepPlaying();
 
 /* ===================== Sticky CTA – скрива се, когато фунията се вижда ===================== */
 const vis={hero:true,book:false};
@@ -800,7 +809,7 @@ function say(text, who='bot', book=false){
 function answer(text){
   say(text,'me');
   const hit = FAQ.find(f=>f.k.test(text));
-  setTimeout(()=> say(hit?hit.a():'Добър въпрос! Най-бързо ще ти отговорят Абуди (0877 259 332) или Сашко (0885 745 046). Или директно запази час:', 'bot', true), 350);
+  setTimeout(()=> say(hit?hit.a():'За това най-бързо ще ти отговорят Абуди (0877 259 332) или Сашко (0885 745 046). Или директно запази час:', 'bot', true), 350);
 }
 $('#chatChips').innerHTML = FAQ.map(f=>`<button type="button">${f.q}</button>`).join('');
 $('#chatChips').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>answer(FAQ[i].q));
@@ -809,7 +818,7 @@ function toggleChat(open){
   $('#chat').classList.toggle('open',open);
   ['#chatBtn','#chatBtn2'].forEach(id=>$(id).setAttribute('aria-expanded',String(open)));
   upd();
-  if(open && !log.children.length) say('Здрасти! Аз съм асистентът на Raw Barbers. Питай за цени, стилове, адрес или запази час.');
+  if(open && !log.children.length) say('Добре дошъл в Raw Barbers. Попитай за цени, работно време, адрес или избери час.');
   if(open) setTimeout(()=>$('#chatInput').focus(),50);
 }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('#chat').classList.contains('open')) toggleChat(false); });
