@@ -207,6 +207,9 @@ details.more .svc{margin-top:6px}
 .done h3{font-size:30px;margin-bottom:8px;outline:none}
 .done .summary{text-align:left;margin-top:20px}
 .confirm{display:grid;gap:10px;margin:20px 0 4px}
+.fine{margin:10px 0 0;font-size:13px;color:var(--muted);text-align:center}
+#sendErr,#takenMsg{color:#ff9b8f;font-size:15px}
+#takenMsg{margin:0 0 12px}
 .done .actions{display:grid;gap:10px;margin:18px 0}
 @media (min-width:640px){.done .actions{grid-template-columns:1fr 1fr 1fr}}
 .policy{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;text-align:left}
@@ -369,6 +372,7 @@ footer img{width:72px;margin:0 auto 10px;border-radius:50%}
           <div class="cal-grid" id="calGrid" role="group" aria-label="Избери ден"></div>
           <div class="cal-sel" id="calSel"></div>
         </div>
+        <p id="takenMsg" role="alert" hidden>Някой току-що зае този час. Избери друг – свободните часове са обновени.</p>
         <div class="slots" id="slots" role="group" aria-label="Свободни часове"></div>
         
         <button type="button" class="btn block" id="to3" disabled style="margin-top:18px">Продължи →</button>
@@ -395,7 +399,10 @@ footer img{width:72px;margin:0 auto 10px;border-radius:50%}
             <label for="note">Бележка <span style="text-transform:none;letter-spacing:0;color:var(--muted)">(по желание)</span></label>
             <textarea id="note" name="note" placeholder="Напр. снимка на прическата ще покажа на място"></textarea>
           </div>
-          <button class="btn block" type="submit">Продължи →</button>
+          <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <div class="err" id="sendErr" role="alert" style="display:none;margin-bottom:12px"></div>
+          <button class="btn block" type="submit" id="submitBtn">Запази часа →</button>
+          <p class="fine">Името и телефонът се използват само за този час.</p>
         </form>
       </div>
 
@@ -525,6 +532,8 @@ footer img{width:72px;margin:0 auto 10px;border-radius:50%}
 const CONFIG = {
   name: 'Raw Barbers',
   address: 'ул. „Едуард Генов“ 24, ж.к. Малинова долина, 1734 София',
+  // Адрес на Google таблицата (Apps Script „Web app“ URL, завършва на /exec). Докато е празно, сайтът работи в ДЕМО режим с SMS.
+  bookingUrl: '',
   open: '10:00', close: '20:00', slotStep: 30,           // минути
   parking: null,                                            // [ПОПЪЛНИ] напр. 'Безплатно паркиране пред салона' – докато е null, редът не се показва
   google: { rating: '5,0', reviews: 113, url: 'https://maps.google.com/?cid=2124795649255114582' },   // от Google Maps, проверено на 02.12.2026
@@ -553,9 +562,21 @@ const CONFIG = {
 
 /* Тук по-късно ще вържем истинското записване (Google Sheets, Viber, система за резервации и т.н.).
    Докато това не е направено, последната стъпка изпраща заявката като SMS към бръснаря. */
+const LIVE = !!CONFIG.bookingUrl;
+let BOOKED = [];        // заети часове от таблицата: {b:бръснар, d:'2026-12-05', s:'15:00', m:45}
+async function loadBusy(){
+  if(!LIVE) return;
+  try{
+    const r = await fetch(CONFIG.bookingUrl, {cache:'no-store'}); const j = await r.json();
+    if(j.ok){ BOOKED = j.busy||[]; if(typeof renderCal==='function' && document.querySelector('.step[data-step="2"].active')){ renderCal(); renderSlots(); } }
+  }catch(e){ /* без връзка – записването пак проверява на сървъра */ }
+}
 async function sendBooking(booking){
-  console.log('ДЕМО записване:', booking);
-  return { ok:true };
+  if(!LIVE){ console.log('ДЕМО записване:', booking); return { ok:true, demo:true }; }
+  try{
+    const r = await fetch(CONFIG.bookingUrl, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(booking) });
+    return await r.json();
+  }catch(e){ return { ok:false, error:'network' }; }
 }
 
 /* ===================== помощни ===================== */
@@ -701,7 +722,11 @@ function selectDay(i){
 
 // ДЕМО заетост – псевдо-случайни заети часове. По-късно идва от истинския календар.
 function busy(barberId, dayIdx, startMin){
-  const d = days[dayIdx]; const key = `${barberId}${d.getDate()}${d.getMonth()}${startMin}`;
+  const d = days[dayIdx];
+  if(LIVE){
+    const ds = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, e = startMin + CONFIG.slotStep;
+    return BOOKED.some(x=>x.b===barberId && x.d===ds && toMin(x.s) < e && startMin < toMin(x.s) + x.m);
+  } const key = `${barberId}${d.getDate()}${d.getMonth()}${startMin}`;
   let h=0; for(const c of key) h=(h*31+c.charCodeAt(0))>>>0;
   return h%100 < 38;
 }
@@ -737,18 +762,19 @@ function renderSlots(){
     box.querySelectorAll('.slot').forEach(x=>x.setAttribute('aria-pressed','false'));
     b.setAttribute('aria-pressed','true'); state.time=+b.dataset.time;
     state.assigned = state.barber==='any' ? ids.find(id=>freeFor(id,state.day,state.time,dur)) : state.barber;
-    $('#to3').disabled=false;
+    $('#to3').disabled=false; $('#takenMsg').hidden=true;
   }));
 }
 
 /* ===================== Навигация между стъпките ===================== */
 function go(n){
+  if(n===2) loadBusy();
   document.querySelectorAll('.step').forEach(s=>s.classList.toggle('active', +s.dataset.step===n));
   document.querySelectorAll('.steps li').forEach((li,i)=>li.classList.toggle('on', i<n));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   $('#book').scrollIntoView({behavior: reduce?'auto':'smooth'});
   const h = document.querySelector(`.step[data-step="${n}"] h3`); if(h) setTimeout(()=>h.focus({preventScroll:true}), reduce?0:350);
-  $('#bookStatus').textContent = ['', 'Стъпка 1 от 3: избери услуга', 'Стъпка 2 от 3: избери бръснар и час', 'Стъпка 3 от 3: твоите данни', 'Остава една стъпка: изпрати потвърждението'][n];
+  $('#bookStatus').textContent = ['', 'Стъпка 1 от 3: избери услуга', 'Стъпка 2 от 3: избери бръснар и час', 'Стъпка 3 от 3: твоите данни', (LIVE?'Часът е запазен':'Остава една стъпка: изпрати потвърждението')][n];
   if(n===2){ if(state.day===null || !slotList(state.day).some(x=>x.free)) selectDay(firstOpenDay()); else { renderCal(); renderSlots(); } }
   if(n===3) $('#sum3').innerHTML = summaryHTML();
 }
@@ -769,7 +795,9 @@ function summaryHTML(){
     <div><span>Цена</span><span><b>${eur(t.price)}</b></span></div>`;
 }
 
+loadBusy();
 /* ===================== Стъпка 3: форма ===================== */
+const SUBMIT_TXT = LIVE ? 'Запази часа →' : 'Продължи →'; $('#submitBtn').textContent = SUBMIT_TXT;
 const phoneOk = v => { const x=v.replace(/[\s\-().\/]/g,''); return /^(\+359|00359|0)[89]\d{8}$/.test(x) || /^\+\d{8,15}$/.test(x); };
 $('#form').addEventListener('submit', async e=>{
   e.preventDefault();
@@ -781,21 +809,38 @@ $('#form').addEventListener('submit', async e=>{
   const d=days[state.day]; const t=totals();
   const booking = { service:state.service.name, addons:[...state.addons], barber:barberName(),
     date:`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, time:fromMin(state.time),
-    duration:t.min, price:t.price, name, phone, note:$('#note').value.trim() };
-  await sendBooking(booking);
-  showDone(booking, name);
+    duration:t.min, price:t.price, name, phone, note:$('#note').value.trim(),
+    barberId:state.assigned, barbers: state.barber==='any' ? CONFIG.barbers.map(b=>b.id) : [state.barber],
+    website:$('#website').value };
+  booking.service = state.service.name + (state.addons.size ? ' + ' + [...state.addons].map(id=>CONFIG.addons.find(a=>a.id===id).name).join(', ') : '');
+  const btn=$('#submitBtn'), err=$('#sendErr'); err.style.display='none';
+  btn.disabled=true; btn.textContent='Запазваме…';
+  const res = await sendBooking(booking);
+  btn.disabled=false; btn.textContent=SUBMIT_TXT;
+  if(res.ok){ if(res.barber) state.assigned=res.barber; showDone(booking, name, !res.demo); return; }
+  if(res.error==='taken'){
+    $('#takenMsg').hidden=false;
+    await loadBusy(); state.time=null; go(2); renderCal(); renderSlots(); return;
+  }
+  if(res.error==='network' || res.error==='server'){ showDone(booking, name, false); return; } // резервен вариант: SMS / обаждане
+  err.textContent='Нещо не е наред с данните. Провери ги или ни се обади на 0877 259 332.'; err.style.display='block';
 });
 ['name','phone'].forEach(id=>$('#'+id).addEventListener('input',()=>{ $('#'+id).closest('.field').classList.remove('invalid'); $('#'+id).removeAttribute('aria-invalid'); }));
 
 /* ===================== Стъпка 4: Благодарим ===================== */
 const icsEsc = t => String(t).replace(/\\/g,'\\\\').replace(/([,;])/g,'\\$1').replace(/\n/g,'\\n');
-function showDone(b, name){
+function showDone(b, name, saved){
   const barber = CONFIG.barbers.find(x=>x.id===state.assigned);
   const nice = barber.phone.replace('+359','0').replace(/(\d{4})(\d{3})(\d{3})/,'$1 $2 $3');
-  $('#doneMsg').textContent = `Благодарим, ${name}! Изпрати SMS-а към ${barber.name} и той ще ти потвърди часа.`;
-  const msg = `Здравей! Искам да запазя час в Raw Barbers: ${b.service}${b.addons.length?' + '+b.addons.map(id=>CONFIG.addons.find(a=>a.id===id).name).join(', '):''}, ${dateText()} от ${b.time} ч. при ${barber.name}. Име: ${name}, тел.: ${b.phone}.${b.note?' Бележка: '+b.note:''}`;
+  $('.step[data-step="4"] h3').textContent = saved ? 'Часът е запазен' : 'Остава една стъпка';
+  $('#smsBtn').hidden = !!saved;
+  $('#doneMsg').textContent = saved
+    ? `Благодарим, ${name}! ${barber.name} те очаква ${dateText()} от ${b.time} ч. Ако нещо се промени, обади се.`
+    : `Благодарим, ${name}! Изпрати SMS-а към ${barber.name} и той ще ти потвърди часа.`;
+  const msg = `Здравей! Искам да запазя час в Raw Barbers: ${b.service}, ${dateText()} от ${b.time} ч. при ${barber.name}. Име: ${name}, тел.: ${b.phone}.${b.note?' Бележка: '+b.note:''}`;
   $('#smsBtn').href = `sms:${barber.phone}?&body=${encodeURIComponent(msg)}`;
-  $('#callBtn').href = `tel:${barber.phone}`; $('#callBtn').textContent = `Или се обади: ${nice}`;
+  $('#callBtn').href = `tel:${barber.phone}`; $('#callBtn').textContent = saved ? `Промяна или отмяна: ${nice}` : `Или се обади: ${nice}`;
+  if(saved) loadBusy();
   $('#sum4').innerHTML = summaryHTML();
   const d=days[state.day]; const s=state.time, e=s+totals().min;
   const stamp = m => `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(Math.floor(m/60))}${pad(m%60)}00`;
