@@ -146,6 +146,18 @@ details.more .svc{margin-top:6px}
 .barber .meta{font-size:12px;line-height:1.3}
 .cal{margin:22px 0 16px;padding:16px 8px 12px;border-radius:14px;background:var(--green);border:1px solid rgba(196,154,85,.35)}
 .cal-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px 12px}
+.cal{position:relative}
+.cal-month{display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:var(--parch);cursor:pointer;padding:6px 10px 6px 4px;border-radius:10px}
+.cal-month:hover{background:rgba(239,228,207,.06)}
+.cal-month .chev{width:18px;height:18px;color:var(--brass);transition:transform .2s}
+.cal-month[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.month-menu{position:absolute;left:8px;right:8px;top:64px;z-index:5;background:var(--ink);border:1px solid var(--brass);border-radius:14px;padding:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.month-menu[hidden]{display:none}
+.month-menu button{min-height:58px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--parch);font-family:var(--display);font-size:15px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.month-menu button:hover{border-color:var(--brass)}
+.month-menu button small{font-family:var(--body);font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted)}
+.month-menu button[aria-current="true"]{background:var(--brass);border-color:var(--brass);color:var(--ink)}
+.month-menu button[aria-current="true"] small{color:var(--ink)}
 .cal-head b{font-family:var(--display);font-weight:500;font-size:20px;letter-spacing:.08em;text-transform:uppercase}
 .cal-nav{display:flex;gap:6px}
 .cal-nav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(239,228,207,.25);background:transparent;color:var(--parch);cursor:pointer;display:grid;place-items:center}
@@ -347,12 +359,13 @@ footer img{width:72px;margin:0 auto 10px;border-radius:50%}
         <div class="step-title"><h3 tabindex="-1">2. Бръснар и час</h3><span>Стъпка 2 от 3</span></div>
         <div class="barbers" id="barbers"></div>
         <div class="cal">
-          <div class="cal-head"><b id="calTitle"></b>
+          <div class="cal-head"><button type="button" class="cal-month" id="calMonthBtn" aria-haspopup="true" aria-expanded="false" aria-controls="monthMenu" aria-label="Избери месец"><b id="calTitle"></b><svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
             <div class="cal-nav">
               <button type="button" id="calPrev" aria-label="Предишна седмица"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
               <button type="button" id="calNext" aria-label="Следваща седмица"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
             </div>
           </div>
+          <div class="month-menu" id="monthMenu" role="group" aria-label="Избери месец" hidden></div>
           <div class="cal-grid" id="calGrid" role="group" aria-label="Избери ден"></div>
           <div class="cal-sel" id="calSel"></div>
         </div>
@@ -615,11 +628,15 @@ const days = [];
 const WD = ['Пн','Вт','Ср','Чт','Пт','Сб','Нд'];
 const MONTHS_N = ['Януари','Февруари','Март','Април','Май','Юни','Юли','Август','Септември','Октомври','Ноември','Декември'];
 let calWeek = 0;
+const MONTHS_AHEAD = 6;
+let calPref = null; // месецът, избран от менюто или чрез избран ден
 (function(){
   const now = new Date();
-  for(let i=0;i<14;i++) days.push(new Date(now.getFullYear(),now.getMonth(),now.getDate()+i));
-  $('#calPrev').onclick=()=>{ calWeek--; renderCal(); };
-  $('#calNext').onclick=()=>{ calWeek++; renderCal(); };
+  // Записване до края на 6-ия месец напред (без минали дати)
+  const lastDay = new Date(now.getFullYear(), now.getMonth()+MONTHS_AHEAD, 0);
+  for(let i=0;;i++){ const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i); if(d>lastDay) break; days.push(d); }
+  $('#calPrev').onclick=()=>{ calWeek--; calPref=null; renderCal(); };
+  $('#calNext').onclick=()=>{ calWeek++; calPref=null; renderCal(); };
 })();
 const sameDay=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
 function weekStart(w){ const t=days[0]; const mon=new Date(t.getFullYear(),t.getMonth(),t.getDate()-((t.getDay()+6)%7)); return new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+w*7); }
@@ -635,12 +652,41 @@ function renderCal(){
     cells.push(`<button type="button" class="day${idx===0?' today':''}" ${idx<0||!free?'disabled':''} data-day="${idx}" aria-pressed="${idx===state.day}" aria-label="${DAYS_LONG[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}${free?', '+free+' свободни часа':', няма свободни'}"><span class="n">${d.getDate()}</span><span class="dots">${dots}</span></button>`);
   }
   const end=new Date(start.getFullYear(),start.getMonth(),start.getDate()+6);
-  const mid=new Date(start.getFullYear(),start.getMonth(),start.getDate()+3); $('#calTitle').textContent = `${MONTHS_N[mid.getMonth()]} ${mid.getFullYear()}`;
+  const [ty,tm]=shownMonth(); $('#calTitle').textContent = `${MONTHS_N[tm]} ${ty}`;
   $('#calGrid').innerHTML = WD.map(w=>`<div class="cal-wd">${w}</div>`).join('') + cells.join('');
   $('#calGrid').querySelectorAll('.day:not([disabled])').forEach(b=>b.onclick=()=>selectDay(+b.dataset.day));
   $('#calPrev').disabled = calWeek<=0; $('#calNext').disabled = calWeek>=lastWeek();
   updateSel();
 }
+/* Меню за избор на месец */
+function shownMonth(){
+  const st=weekStart(calWeek), end=new Date(st.getFullYear(),st.getMonth(),st.getDate()+6);
+  if(calPref && [st,end].some(d=>d.getFullYear()===calPref[0]&&d.getMonth()===calPref[1])) return calPref;
+  const mid=new Date(st.getFullYear(),st.getMonth(),st.getDate()+3); return [mid.getFullYear(),mid.getMonth()];
+}
+function renderMonthMenu(){
+  const t=days[0], [cy,cm]=shownMonth(), out=[];
+  for(let k=0;k<MONTHS_AHEAD;k++){
+    const m=new Date(t.getFullYear(),t.getMonth()+k,1), y=m.getFullYear(), mo=m.getMonth();
+    out.push(`<button type="button" data-y="${y}" data-m="${mo}" aria-current="${y===cy&&mo===cm}">${MONTHS_N[mo]}<small>${y}</small></button>`);
+  }
+  $('#monthMenu').innerHTML=out.join('');
+  $('#monthMenu').querySelectorAll('button').forEach(b=>b.onclick=()=>goMonth(+b.dataset.y,+b.dataset.m));
+}
+function toggleMonthMenu(open){
+  const menu=$('#monthMenu'); if(open) renderMonthMenu();
+  menu.hidden=!open; $('#calMonthBtn').setAttribute('aria-expanded',String(open));
+  if(open) (menu.querySelector('[aria-current="true"]')||menu.querySelector('button')).focus();
+}
+function goMonth(y,m){
+  const inMonth=days.map((d,i)=>i).filter(i=>days[i].getFullYear()===y&&days[i].getMonth()===m);
+  const idx=inMonth.find(i=>slotList(i).some(x=>x.free)) ?? inMonth[0];
+  if(idx!==undefined){ const st=weekStart(0); calWeek=Math.max(0,Math.min(lastWeek(),Math.floor((days[idx]-st)/(7*864e5)+0.01))); }
+  calPref=[y,m]; toggleMonthMenu(false); renderCal(); $('#calMonthBtn').focus();
+}
+$('#calMonthBtn').onclick=()=>toggleMonthMenu($('#monthMenu').hidden);
+document.addEventListener('click',e=>{ if(!$('#monthMenu').hidden && !e.target.closest('#monthMenu,#calMonthBtn')) toggleMonthMenu(false); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !$('#monthMenu').hidden){ toggleMonthMenu(false); $('#calMonthBtn').focus(); } });
 function updateSel(){
   if(state.day===null){ $('#calSel').innerHTML='<span>Избери ден</span>'; return; }
   const d=days[state.day], free=slotList(state.day).filter(x=>x.free).length;
@@ -649,7 +695,7 @@ function updateSel(){
 }
 function selectDay(i){
   if(state.day!==i) state.time=null; state.day=i;
-  const d=days[i]; const st=weekStart(0); calWeek=Math.floor((d-st)/(7*864e5)+0.01);
+  const d=days[i]; calPref=[d.getFullYear(),d.getMonth()]; const st=weekStart(0); calWeek=Math.floor((d-st)/(7*864e5)+0.01);
   renderCal(); renderSlots();
 }
 
@@ -777,13 +823,18 @@ document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',(
 /* ===================== Видео ===================== */
 const vid=$('#heroVideo');
 const ICON_OFF='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>', ICON_ON='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
-$('#soundBtn').onclick=()=>{ vid.muted=!vid.muted; if(!vid.muted && vid.paused) vid.play().catch(()=>{}); const b=$('#soundBtn'); b.innerHTML=vid.muted?ICON_OFF:ICON_ON; b.setAttribute('aria-label',vid.muted?'Пусни звука':'Спри звука'); b.setAttribute('aria-pressed',String(!vid.muted)); };
+const setSoundUI=()=>{ const b=$('#soundBtn'); b.innerHTML=vid.muted?ICON_OFF:ICON_ON; b.setAttribute('aria-label',vid.muted?'Пусни звука':'Спри звука'); b.setAttribute('aria-pressed',String(!vid.muted)); };
+$('#soundBtn').onclick=()=>{ vid.muted=!vid.muted; if(!vid.muted && vid.paused) vid.play().catch(()=>{}); setSoundUI(); };
+// Звукът спира, щом екранът се заключи или потребителят смени приложението/таба
+const silence=()=>{ if(!vid.muted){ vid.muted=true; setSoundUI(); } vid.pause(); };
 // Видеото върви постоянно в безкраен повтор
 vid.loop = true;
 const keepPlaying = ()=>{ if(vid.paused) vid.play().catch(()=>{}); };
 vid.addEventListener('ended', ()=>{ vid.currentTime=0; keepPlaying(); });
 vid.addEventListener('pause', ()=>{ if(!document.hidden) setTimeout(keepPlaying,200); });
-document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) keepPlaying(); });
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden) silence(); else keepPlaying(); });
+window.addEventListener('pagehide', silence);
+window.addEventListener('pageshow', ()=>{ if(!document.hidden) keepPlaying(); });
 keepPlaying();
 
 /* ===================== Sticky CTA – скрива се, когато фунията се вижда ===================== */
