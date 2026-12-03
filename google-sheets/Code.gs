@@ -6,9 +6,6 @@
  * Към сайта се връщат САМО заетите часове (бръснар, ден, час) – без имена и телефони.
  */
 
-// По желание: имейли, на които да идва известие за всеки нов час. Пример: ['abudi@gmail.com', 'sashko@gmail.com']
-const NOTIFY_EMAILS = [];
-
 const SHEET_NAME = 'Записвания';
 const TZ = 'Europe/Sofia';
 const BARBERS = { abudi: 'Абуди', sashko: 'Сашко' };
@@ -40,7 +37,6 @@ function sheet_() {
 /** Еднократно: пусни тази функция от редактора, за да се създаде листът и да дадеш разрешения. */
 function setup() {
   sheet_();
-  SpreadsheetApp.getActive().toast('Листът „Записвания“ е готов.');
 }
 
 const json_ = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
@@ -107,12 +103,6 @@ function doPost(e) {
     // Подреждаме по дата и час – най-близките часове са най-горе
     if (sh.getLastRow() > 2) sh.getRange(2, 1, sh.getLastRow() - 1, HEAD.length).sort({ column: C.start, ascending: true });
 
-    if (NOTIFY_EMAILS.length) {
-      try {
-        MailApp.sendEmail(NOTIFY_EMAILS.join(','), `Нов час: ${row[1]} ${time} – ${BARBERS[freeId]}`,
-          `${name}, ${phone}\n${row[7]}\n${WD[d.getDay()]}, ${row[1]} от ${time} до ${row[3]} при ${BARBERS[freeId]}\nЦена: ${row[8]} €${row[9] ? '\nБележка: ' + row[9] : ''}\n\n${SpreadsheetApp.getActive().getUrl()}`);
-      } catch (err) { /* известието не е задължително */ }
-    }
     return json_({ ok: true, barber: freeId });
   } catch (err) {
     return json_({ ok: false, error: 'server' });
