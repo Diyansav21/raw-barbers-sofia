@@ -43,14 +43,18 @@ const json_ = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeTyp
 const toMin_ = t => { const [h, m] = String(t).split(':').map(Number); return h * 60 + m; };
 const hhmm_ = m => ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2);
 
+/** Google понякога превръща текста в дата – връщаме го обратно в 'yyyy-MM-dd HH:mm' */
+const startText_ = v => v instanceof Date ? Utilities.formatDate(v, TZ, 'yyyy-MM-dd HH:mm') : String(v);
+
 /** Всички активни (неотменени) записвания от днес нататък */
 function active_() {
   const sh = sheet_(), n = sh.getLastRow() - 1;
   if (n < 1) return [];
   const today = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
   return sh.getRange(2, 1, n, HEAD.length).getValues()
-    .filter(r => r[C.status - 1] !== 'Отменен' && r[C.start - 1] && String(r[C.start - 1]).slice(0, 10) >= today)
-    .map(r => ({ b: String(r[C.barber - 1]), d: String(r[C.start - 1]).slice(0, 10), s: String(r[C.start - 1]).slice(11, 16), m: Number(r[C.min - 1]) || 30 }));
+    .map(r => ({ r, st: startText_(r[C.start - 1]) }))
+    .filter(x => x.r[C.status - 1] !== 'Отменен' && x.st && x.st.slice(0, 10) >= today)
+    .map(x => ({ b: String(x.r[C.barber - 1]), d: x.st.slice(0, 10), s: x.st.slice(11, 16), m: Number(x.r[C.min - 1]) || 30 }));
 }
 
 /** Сайтът пита: кои часове са заети? (без лични данни) */
@@ -99,7 +103,8 @@ function doPost(e) {
       `${date} ${time}`, freeId, String(min)
     ];
     const sh = sheet_();
-    sh.appendRow(row);
+    const at = sh.getLastRow() + 1;
+    sh.getRange(at, 1, 1, row.length).setNumberFormat('@').setValues([row]); // като текст, без автоматични дати
     // Подреждаме по дата и час – най-близките часове са най-горе
     if (sh.getLastRow() > 2) sh.getRange(2, 1, sh.getLastRow() - 1, HEAD.length).sort({ column: C.start, ascending: true });
 
