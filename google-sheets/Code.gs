@@ -102,8 +102,12 @@ function style_(ss, sh) {
   up.clear();
   up.getRange(1, 1, 1, 13).setValues([HEAD.slice(0, 13)]);
   const S = `'${SHEET_NAME}'!`;
+  // В таблици с десетична запетая (напр. български език) аргументите се делят с „;“
+  const loc = String(ss.getSpreadsheetLocale() || 'en');
+  const sep = /^(en|ja|zh|ko|th|he|iw|hi|ms|fil|ga|cy|sw|mt|zu|yo)/.test(loc) ? ',' : ';';
   up.getRange('A2').setFormula(
-    `=IFERROR(SORT(FILTER(${S}A2:M, ${S}M2:M<>"", IFERROR(DATEVALUE(LEFT(${S}M2:M,10)),0)>=TODAY(), ${S}K2:K<>"Отменен"), 13, TRUE), "Няма предстоящи часове")`);
+    `=IFERROR(SORT(FILTER(${S}A2:M, ${S}M2:M<>"", IFERROR(DATEVALUE(LEFT(${S}M2:M,10)),0)>=TODAY(), ${S}K2:K<>"Отменен"), 13, TRUE), "Няма предстоящи часове")`
+      .replace(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/g, sep));
   look_(up, false);
   up.setTabColor(COL.green);
   up.getRange('L1').setNote('Статусът се сменя в лист „Записвания“.');
