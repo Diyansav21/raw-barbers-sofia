@@ -489,7 +489,7 @@ footer img{width:72px;margin:0 auto 10px;border-radius:50%}
             <button type="button" class="btn ghost block" id="copyCode">Копирай кода</button>
           </div>
           <div class="codebox-linked" id="codeLinked" hidden>
-            <p>Този номер вече има профил в Raw Barbers. Часът е добавен към <b>„Моите часове“</b> – влез с телефона и кода си.</p>
+            <p id="linkedText"></p>
             <button type="button" class="btn ghost block" data-open-mine>Моите часове</button>
           </div>
         </div>
@@ -928,7 +928,9 @@ $('#form').addEventListener('submit', async e=>{
   btn.disabled=false; btn.textContent=SUBMIT_TXT;
   if(res.ok){
     if(res.barber) state.assigned=res.barber;
-    if(res.code) setProfile({ phone, code:res.code, name });
+    // кодът вече е бил на това устройство → не го показваме пак
+    res.known = !!(res.code && prof && prof.code===res.code && normPhone(prof.phone)===normPhone(phone));
+    if(res.code) setProfile({ ...(res.known?prof:{}), phone, code:res.code, name });
     state.moveFrom=null; $('#moveBanner').hidden=true; $('#phone').readOnly=false; btn.textContent=SUBMIT_TXT;
     if(mine.code) mine.list=[];   // ще се презареди при следващо отваряне
     showDone(booking, name, !res.demo, res); return;
@@ -951,7 +953,11 @@ const icsEsc = t => String(t).replace(/\\/g,'\\\\').replace(/([,;])/g,'\\$1').re
 function showDone(b, name, saved, res){
   res = res || {};
   $('#codeBox').hidden = !(saved && (res.code || res.linked));
-  $('#codeNew').hidden = !res.code; $('#codeLinked').hidden = !res.linked || !!res.code;
+  const fresh = res.code && !res.known;   // показваме кода само първия път
+  $('#codeNew').hidden = !fresh; $('#codeLinked').hidden = !!fresh;
+  $('#linkedText').innerHTML = res.linked
+    ? 'Този номер вече има профил в Raw Barbers. Часът е добавен към <b>„Моите часове“</b> – влез с телефона и кода си.'
+    : 'Часът е добавен към <b>„Моите часове“</b> – там можеш да го преместиш или откажеш.';
   $('.saved-ok')?.remove();
   if(res.code){
     $('#codeVal').textContent = res.code;
@@ -1169,6 +1175,7 @@ $('#saveForm').onsubmit = e=>{
   const id=$('#saveUser').value, pw=$('#savePass').value;
   if(window.PasswordCredential){ try{ navigator.credentials.store(new PasswordCredential({ id, password:pw, name:'Raw Barbers' })).catch(()=>{}); }catch(_){} }
   $('#saveForm').hidden=true;   // Safari предлага запазване, когато формата се изпрати и изчезне
+  const pr=getProfile(); if(pr) setProfile({ ...pr, savedPw:true });
   const ok=document.createElement('p'); ok.className='saved-ok'; ok.setAttribute('role','status');
   ok.textContent='Ако телефонът попита дали да запази паролата – натисни „Запази“. На това устройство кодът вече е запомнен.';
   $('#saveForm').after(ok);
