@@ -22,9 +22,23 @@ const HEAD = ['Ден', 'Дата', 'Час', 'До', 'Бръснар', 'Кли�
 const C = { name: 6, phone: 7, service: 8, price: 9, status: 11, start: 13, barber: 14, min: 15, code: 16, id: 17, svc: 18 };
 const WD = ['нд', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
 
+/* ===================== Бързина: кеш =====================
+ * Отговорите за „заети часове“ и „моите часове“ се пазят в кеша на Google за кратко,
+ * за да не се чете таблицата при всяко отваряне на сайта. Всяка промяна (от сайта или
+ * ръчно в таблицата – чрез onEdit) изчиства кеша, така че данните винаги са верни.
+ */
+const CACHE_TTL = 300;                 // секунди
+const cache_ = () => CacheService.getScriptCache();
+function bust_() { cache_().removeAll(['busy', 'rows']); }
+/** Ръчна промяна в таблицата (напр. статус „Отменен“) → сайтът я вижда веднага */
+function onEdit() { bust_(); }
+
+let SHEET = null;                      // в рамките на една заявка отваряме листа само веднъж
 function sheet_() {
+  if (SHEET) return SHEET;
   const ss = SpreadsheetApp.getActive();
   let sh = ss.getSheetByName(SHEET_NAME);
+  if (sh && cache_().get('ready_' + STYLE_VER)) return (SHEET = sh);   // проверките са правени скоро
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME, 0);
     sh.getRange(1, 1, 1, HEAD.length).setValues([HEAD]);
@@ -40,7 +54,8 @@ function sheet_() {
   if (sh.getRange('A1').getNote() !== STYLE_VER) {
     try { style_(ss, sh); } catch (err) { console.error('Оформление: ' + err); } // оформлението никога не спира записването
   }
-  return sh;
+  cache_().put('ready_' + STYLE_VER, '1', 21600);
+  return (SHEET = sh);
 }
 
 /* ===================== Оформление ===================== */
@@ -165,6 +180,15 @@ function rows_() {
   return sh.getRange(2, 1, n, HEAD.length).getValues()
     .map((r, i) => ({ row: i + 2, r, st: startText_(r[C.start - 1]) }));
 }
+/** Същото като rows_(), но от кеша (само за четене – за записи винаги четем наново) */
+function rowsCached_() {
+  const hit = cache_().get('rows');
+  if (hit) { try { return JSON.parse(hit); } catch (e) {} }
+  const all = rows_();
+  const json = JSON.stringify(all);
+  if (json.length < 95000) cache_().put('rows', json, CACHE_TTL);
+  return all;
+}
 const isActive_ = x => INACTIVE.indexOf(String(x.r[C.status - 1])) < 0 && !!x.st;
 
 /** Всички активни записвания от днес нататък */
@@ -211,7 +235,11 @@ function view_(x) {
 
 /** Сайтът пита: кои часове са заети? (без лични данни) */
 function doGet() {
-  return json_({ ok: true, v: 2, busy: active_().map(({ b, d, s, m }) => ({ b, d, s, m })) });
+  const hit = cache_().get('busy');
+  if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+  const out = JSON.stringify({ ok: true, v: 2, busy: active_().map(({ b, d, s, m }) => ({ b, d, s, m })) });
+  cache_().put('busy', out, CACHE_TTL);
+  return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);
 }
 
 /** Всички действия от сайта: записване (по подразбиране), „mine“, „cancel“ */
@@ -234,7 +262,7 @@ function doPost(e) {
 
 /** „Моите часове“ – всички часове на клиента */
 function mine_(b) {
-  const all = rows_(), a = auth_(all, b.phone, b.code);
+  const all = rowsCached_(), a = auth_(all, b.phone, b.code);
   if (a.error) return { ok: false, error: a.error };
   const own = all.filter(x => norm_(x.r[C.phone - 1]) === a.np && x.st);
   // Името, с което клиентът се записва най-често (при равенство – първото)
@@ -253,6 +281,7 @@ function cancel_(b) {
   if (!x) return { ok: false, error: 'notfound' };
   if (!view_(x).canChange) return { ok: false, error: 'late' };
   sheet_().getRange(x.row, C.status).setValue('Отменен');
+  bust_();
   return { ok: true };
 }
 
@@ -318,6 +347,7 @@ function book_(b) {
   sh.getRange(at, 1, 1, row.length).setNumberFormat('@').setValues([row]); // като текст, без автоматични дати
   // Подреждаме по дата и час – най-близките часове са най-горе
   if (sh.getLastRow() > 2) sh.getRange(2, 1, sh.getLastRow() - 1, HEAD.length).sort({ column: C.start, ascending: true });
+  bust_();
 
   // Кодът се връща само на нов клиент или на клиент, който вече го е въвел.
   // Ако номерът има код, но той не е подаден – часът се записва, но кодът не се показва (защита).

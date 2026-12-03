@@ -211,6 +211,13 @@ details.more .svc{margin-top:6px}
 .move-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:0 0 16px;padding:12px 14px;border:1px solid var(--brass);border-radius:12px;background:rgba(196,154,85,.1);font-size:15px}
 .move-banner[hidden]{display:none}
 .move-banner button{background:none;border:0;color:var(--brass);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;padding:4px 0}
+.contact-line{margin:16px 0 0;font-size:15px;color:var(--muted)}
+.contact-line a{color:var(--brass);white-space:nowrap}
+.done.pending .tick{animation:pulse 1s ease-in-out infinite}
+.done.pending .tick svg{opacity:.35}
+.done.pending .confirm,.done.pending .codebox,.done.pending .contact-line,.done.pending .actions,.done.pending .policy{display:none!important}
+@keyframes pulse{50%{transform:scale(.92);opacity:.7}}
+@media (prefers-reduced-motion:reduce){.done.pending .tick{animation:none}}
 .codebox{margin:20px 0 4px;padding:18px;border:1px solid var(--brass);border-radius:14px;background:var(--green);text-align:center}
 .codebox[hidden],.codebox [hidden]{display:none}
 .codebox .code{font-family:var(--display);font-size:46px;letter-spacing:.32em;margin:6px 0 4px;padding-left:.32em;color:var(--parch)}
@@ -379,7 +386,7 @@ footer img{width:72px;margin:0 auto 10px;border-radius:50%}
       </div>
     </div>
     <div class="arch">
-      <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="images/video-poster.jpg" aria-label="Видео от откриването на Raw Barbers">
+      <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="images/video-poster.jpg" aria-label="Видео от откриването на Raw Barbers">
         <source src="images/video-web.mp4" type="video/mp4">
       </video>
       <button class="sound" id="soundBtn" type="button" aria-label="Пусни звука" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg></button>
@@ -497,6 +504,7 @@ footer img{width:72px;margin:0 auto 10px;border-radius:50%}
           <a class="btn block" id="smsBtn">Изпрати потвърждение по SMS</a>
           <a class="btn ghost block" id="callBtn"></a>
         </div>
+        <p class="contact-line" id="contactLine" hidden></p>
         <div class="summary" id="sum4"></div>
         <div class="actions">
           <a class="btn ghost" id="gcal" target="_blank" rel="noopener">Google Calendar</a>
@@ -504,7 +512,7 @@ footer img{width:72px;margin:0 auto 10px;border-radius:50%}
           <a class="btn ghost" id="maps" target="_blank" rel="noopener">Упътване</a>
         </div>
         <div class="policy">
-          <b>Промяна или отмяна:</b> обади се или пиши поне 2 часа преди часа, за да освободиш мястото за друг клиент. Ако закъсняваш с повече от 10 минути, звънни ни.
+          <span id="policyText"><b>Промяна или отмяна:</b> обади се или пиши поне 2 часа преди часа, за да освободиш мястото за друг клиент. Ако закъсняваш с повече от 10 минути, звънни ни.</span>
           <br><br><button type="button" class="btn ghost block" id="again">Запази още един час</button>
         </div>
       </div>
@@ -666,12 +674,23 @@ async function api(body){
   }catch(e){ return { ok:false, error:'network' }; }
 }
 let BOOKED = [];        // заети часове от таблицата: {b:бръснар, d:'2026-12-05', s:'15:00', m:45}
-async function loadBusy(){
-  if(!LIVE) return;
-  try{
-    const r = await fetch(CONFIG.bookingUrl, {cache:'no-store'}); const j = await r.json();
-    if(j.ok){ BOOKED = j.busy||[]; if(j.v>=2 && !CAN_MINE){ CAN_MINE=true; $('#mineBtn').hidden=false; } if(typeof renderCal==='function' && document.querySelector('.step[data-step="2"].active')){ renderCal(); renderSlots(); } }
-  }catch(e){ /* без връзка – записването пак проверява на сървъра */ }
+/* Бързина: последните известни заети часове се показват веднага (от паметта на браузъра),
+   а свежите идват тихо на заден план. Сървърът винаги проверява часа преди записване. */
+const BUSY_KEY='rb_busy';
+let busyAt=0, busyReq=null;
+function applyBusy(j){
+  BOOKED = j.busy||[];
+  if(j.v>=2 && !CAN_MINE){ CAN_MINE=true; $('#mineBtn').hidden=false; setTimeout(prefetchMine, 0); }
+  if(typeof renderCal==='function' && state.day!==null && document.querySelector('.step[data-step="2"].active')){ renderCal(); renderSlots(); }
+}
+try{ const c=JSON.parse(localStorage.getItem(BUSY_KEY)||'null'); if(LIVE && c && Date.now()-c.t<6*3600e3) applyBusy(c.j); }catch(e){}
+function loadBusy(force){
+  if(!LIVE) return Promise.resolve();
+  if(!force && Date.now()-busyAt<20000) return busyReq||Promise.resolve();
+  busyAt=Date.now();
+  return busyReq = fetch(CONFIG.bookingUrl, {cache:'no-store'}).then(r=>r.json()).then(j=>{
+    if(j.ok){ applyBusy(j); try{ localStorage.setItem(BUSY_KEY, JSON.stringify({t:Date.now(), j})); }catch(e){} }
+  }).catch(()=>{ busyAt=0; /* без връзка – записването пак проверява на сървъра */ });
 }
 async function sendBooking(booking){
   if(!LIVE){ console.log('ДЕМО записване:', booking); return { ok:true, demo:true }; }
@@ -872,9 +891,10 @@ function go(n){
   if(n===2) loadBusy();
   document.querySelectorAll('.step').forEach(s=>s.classList.toggle('active', +s.dataset.step===n));
   document.querySelectorAll('.steps li').forEach((li,i)=>li.classList.toggle('on', i<n));
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  $('#book').scrollIntoView({behavior: reduce?'auto':'smooth'});
-  const h = document.querySelector(`.step[data-step="${n}"] h3`); if(h) setTimeout(()=>h.focus({preventScroll:true}), reduce?0:350);
+  // скачаме само ако картата не се вижда – мигновено, без бавно плъзгане
+  const card=$('.book-card'), top=card.getBoundingClientRect().top;
+  if(top<0 || top>innerHeight*0.4){ const y=scrollY+top-84; try{ window.scrollTo({top:y, behavior:'instant'}); }catch(e){ window.scrollTo(0,y); } }
+  const h = document.querySelector(`.step[data-step="${n}"] h3`); if(h) h.focus({preventScroll:true});
   $('#bookStatus').textContent = ['', 'Стъпка 1 от 3: избери услуга', 'Стъпка 2 от 3: избери бръснар и час', 'Стъпка 3 от 3: твоите данни', (LIVE?'Часът е запазен':'Остава една стъпка: изпрати потвърждението')][n];
   if(n===2){ if(state.day===null || !slotList(state.day).some(x=>x.free)) selectDay(firstOpenDay()); else { renderCal(); renderSlots(); } }
   if(n===3) $('#sum3').innerHTML = summaryHTML();
@@ -923,29 +943,39 @@ $('#form').addEventListener('submit', async e=>{
   if(state.moveFrom){ booking.moveId = state.moveFrom.id; booking.code = state.moveFrom.code; }
   booking.service = state.service.name + (state.addons.size ? ' + ' + [...state.addons].map(id=>CONFIG.addons.find(a=>a.id===id).name).join(', ') : '');
   const btn=$('#submitBtn'), err=$('#sendErr'); err.style.display='none';
-  btn.disabled=true; btn.textContent='Запазваме…';
+  btn.disabled=true;
+  if(LIVE) showPending(booking, name);          // мигновено – не чакаме Google
   const res = await sendBooking(booking);
-  btn.disabled=false; btn.textContent=SUBMIT_TXT;
+  btn.disabled=false; btn.textContent=state.moveFrom?'Премести часа →':SUBMIT_TXT;
+  $('.step[data-step="4"]').classList.remove('pending');
   if(res.ok){
     if(res.barber) state.assigned=res.barber;
     // кодът вече е бил на това устройство → не го показваме пак
     res.known = !!(res.code && prof && prof.code===res.code && normPhone(prof.phone)===normPhone(phone));
     if(res.code) setProfile({ ...(res.known?prof:{}), phone, code:res.code, name });
     state.moveFrom=null; $('#moveBanner').hidden=true; $('#phone').readOnly=false; btn.textContent=SUBMIT_TXT;
-    if(mine.code) mine.list=[];   // ще се презареди при следващо отваряне
+    if(res.code && CAN_MINE){ mine.phone=phone; mine.code=res.code; mine.name=name; setTimeout(prefetchMine, 300); }
     showDone(booking, name, !res.demo, res); return;
   }
   if(res.error==='taken'){
     $('#takenMsg').hidden=false;
-    await loadBusy(); state.time=null; go(2); renderCal(); renderSlots(); return;
+    state.time=null; go(2); loadBusy(true); return;
   }
   if(state.moveFrom){   // при преместване не минаваме на SMS – старият час още стои
     err.textContent = {late:'До часа остават по-малко от 2 часа – за промяна се обади на 0877 259 332.', badcode:'Кодът не съвпада. Влез отново в „Моите часове“.', locked:'Твърде много опити. Опитай пак след 15 минути.', notfound:'Не намираме стария час. Отвори „Моите часове“ и опитай пак.', data:'Нещо не е наред с данните. Провери ги или ни се обади на 0877 259 332.'}[res.error] || 'Връзката прекъсна. Старият ти час е запазен – опитай пак след малко.';
-    err.style.display='block'; btn.textContent='Премести часа →'; return;
+    err.style.display='block'; go(3); return;
   }
   if(res.error==='network' || res.error==='server'){ showDone(booking, name, false); return; } // резервен вариант: SMS / обаждане
-  err.textContent='Нещо не е наред с данните. Провери ги или ни се обади на 0877 259 332.'; err.style.display='block';
+  err.textContent='Нещо не е наред с данните. Провери ги или ни се обади на 0877 259 332.'; err.style.display='block'; go(3);
 });
+/* Екранът „Записваме…“ – показва се веднага след натискане */
+function showPending(b, name){
+  const st=$('.step[data-step="4"]'); st.classList.add('pending');
+  st.querySelector('h3').textContent = state.moveFrom ? 'Преместваме часа…' : 'Записваме часа…';
+  $('#doneMsg').textContent = `${cap(dateText())}, ${b.time} ч. · ${state.service.name}`;
+  $('#codeBox').hidden=true; $('#sum4').innerHTML = summaryHTML();
+  go(4);
+}
 ['name','phone'].forEach(id=>$('#'+id).addEventListener('input',()=>{ $('#'+id).closest('.field').classList.remove('invalid'); $('#'+id).removeAttribute('aria-invalid'); }));
 
 /* ===================== Стъпка 4: Благодарим ===================== */
@@ -973,8 +1003,14 @@ function showDone(b, name, saved, res){
     : `Благодарим, ${name}! Изпрати SMS-а към ${barber.name} и той ще ти потвърди часа.`;
   const msg = `Здравей! Искам да запазя час в Raw Barbers: ${b.service}, ${dateText()} от ${b.time} ч. при ${barber.name}. Име: ${name}, тел.: ${b.phone}.${b.note?' Бележка: '+b.note:''}`;
   $('#smsBtn').href = `sms:${barber.phone}?&body=${encodeURIComponent(msg)}`;
-  $('#callBtn').href = `tel:${barber.phone}`; $('#callBtn').textContent = saved ? `Промяна или отмяна: ${nice}` : `Или се обади: ${nice}`;
-  if(saved) loadBusy();
+  $('#callBtn').href = `tel:${barber.phone}`; $('#callBtn').textContent = `Или се обади: ${nice}`;
+  $('.confirm').hidden = !!saved;               // при записан час не са нужни големи бутони
+  $('#contactLine').hidden = !saved;
+  $('#contactLine').innerHTML = `Искаш да се свържеш с нас? <a href="tel:${barber.phone}">${nice}</a> (${barber.name})`;
+  $('#policyText').innerHTML = saved && CAN_MINE
+    ? '<b>Промяна или отказ:</b> от „Моите часове“ (иконата с човече горе) до 2 часа преди часа.'
+    : '<b>Промяна или отмяна:</b> обади се или пиши поне 2 часа преди часа, за да освободиш мястото за друг клиент. Ако закъсняваш с повече от 10 минути, звънни ни.';
+  if(saved) loadBusy(true);
   $('#sum4').innerHTML = summaryHTML();
   const d=days[state.day]; const s=state.time, e=s+totals().min;
   const stamp = m => `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(Math.floor(m/60))}${pad(m%60)}00`;
@@ -998,6 +1034,21 @@ $('#again').onclick=()=>{ state.time=null; clearMove(); $('#form').reset(); go(1
 
 /* ===================== Моите часове ===================== */
 const mine = { phone:'', code:'', list:[], name:'' };
+const MINE_KEY='rb_mine';
+const saveMineCache = () => { try{ localStorage.setItem(MINE_KEY, JSON.stringify({ phone:mine.phone, list:mine.list, name:mine.name, t:Date.now() })); }catch(e){} };
+let minePrefetch=null;
+/* Ако клиентът е познат на това устройство, зареждаме часовете му предварително – отварянето е мигновено */
+function prefetchMine(){
+  const p=getProfile(); if(!p || !p.code || !CAN_MINE) return;
+  if(!mine.code){
+    Object.assign(mine, { phone:p.phone, code:p.code, name:p.name||'' });
+    try{ const c=JSON.parse(localStorage.getItem(MINE_KEY)||'null'); if(c && normPhone(c.phone)===normPhone(p.phone)) mine.list=c.list||[]; }catch(e){}
+  }
+  minePrefetch = api({ action:'mine', phone:mine.phone, code:mine.code }).then(res=>{
+    if(res.ok){ mine.list=res.list||[]; mine.name=res.name||mine.name; saveMineCache(); if(!$('#mine').hidden && !$('#mineLogin') && !document.querySelector('.bk-confirm')) renderMineList(); }
+    return res;
+  });
+}
 const esc = t => String(t??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const niceDate = iso => { const [y,m,d]=iso.split('-').map(Number); const dt=new Date(y,m-1,d); return `${cap(DAYS_LONG[dt.getDay()])}, ${d} ${MONTHS[m-1]}${y!==new Date().getFullYear()?' '+y:''}`; };
 const barberTel = id => (CONFIG.barbers.find(x=>x.id===id)||CONFIG.barbers[0]).phone;
@@ -1017,6 +1068,7 @@ function openMine(){
   mineReturn = document.activeElement;
   $('#mine').hidden=false; document.body.style.overflow='hidden';
   const p=getProfile();
+  if(!mine.code && p && p.code) prefetchMine();
   if(mine.code && mine.list.length){ renderMineList(); refreshMine(); }
   else if(mine.code || (p && p.code)){
     if(!mine.code) Object.assign(mine, { phone:p.phone, code:p.code, name:p.name||'' });
@@ -1054,7 +1106,7 @@ function renderMineLogin(msg){
     btn.disabled=false; btn.textContent='Влез';
     if(!res.ok){ $('#mineErr').textContent = ERR_TXT[res.error]||ERR_TXT.server; return; }
     Object.assign(mine, { phone, code, list:res.list||[], name:res.name||'' });
-    setProfile({ phone, code, name:mine.name });
+    setProfile({ phone, code, name:mine.name }); saveMineCache();
     if(window.PasswordCredential){ try{ navigator.credentials.store(new PasswordCredential({ id:phone, password:code, name:'Raw Barbers' })).catch(()=>{}); }catch(_){} }
     renderMineList(); $('#mineTitle').focus();
   };
@@ -1062,7 +1114,12 @@ function renderMineLogin(msg){
 }
 async function refreshMine(first){
   const res = await api({ action:'mine', phone:mine.phone, code:mine.code });
-  if(res.ok){ mine.list=res.list||[]; mine.name=res.name||mine.name; setProfile({ phone:mine.phone, code:mine.code, name:mine.name }); renderMineList(); return true; }
+  if(res.ok){
+    mine.list=res.list||[]; mine.name=res.name||mine.name; saveMineCache();
+    const pr=getProfile(); setProfile({ ...(pr||{}), phone:mine.phone, code:mine.code, name:mine.name });
+    if(!document.querySelector('.bk-confirm')) renderMineList();
+    return true;
+  }
   if(['badcode','nouser'].includes(res.error)){ setProfile(null); Object.assign(mine,{code:'',list:[]}); renderMineLogin('Влез отново с телефона и кода си.'); return false; }
   if(first) renderMineLogin(ERR_TXT[res.error]||ERR_TXT.server); else mineMsg(ERR_TXT[res.error]||ERR_TXT.server);
   return false;
@@ -1099,7 +1156,7 @@ function renderMineList(){
     ${up.length ? up.map((b,i)=>card(b,i,true)).join('') : '<div class="mine-empty">Нямаш предстоящи часове.</div>'}
     ${past.length ? `<details class="mine-past"><summary>Минали и отменени (${past.length})</summary>${past.map((b,i)=>card(b,i,false)).join('')}</details>` : ''}
     <p class="help">Местене и отказ – до 2 часа преди часа.</p>`;
-  $('#mineOut').onclick=()=>{ setProfile(null); Object.assign(mine,{phone:'',code:'',list:[],name:''}); renderMineLogin(); $('#mPhone').focus(); };
+  $('#mineOut').onclick=()=>{ setProfile(null); try{ localStorage.removeItem(MINE_KEY); }catch(e){} Object.assign(mine,{phone:'',code:'',list:[],name:''}); renderMineLogin(); $('#mPhone').focus(); };
   $('#mineBody').querySelectorAll('[data-cancel]').forEach(btn=>btn.onclick=()=>askCancel(btn.dataset.cancel));
   $('#mineBody').querySelectorAll('[data-move]').forEach(btn=>btn.onclick=()=>startMove(mine.list.find(b=>b.id===btn.dataset.move)));
   $('#mineBody').querySelectorAll('[data-again]').forEach(btn=>btn.onclick=()=>bookAgain(mine.list.find(b=>b.id===btn.dataset.again)));
@@ -1115,11 +1172,15 @@ function askCancel(id){
   box.querySelector('[data-no]').onclick=()=>renderMineList();
   const yes=box.querySelector('[data-yes]'); yes.focus();
   yes.onclick=async()=>{
-    yes.disabled=true; yes.textContent='Отказваме…';
+    const bk=mine.list.find(b=>b.id===id), prev=bk&&bk.status;
+    if(bk){ bk.status='Отменен'; bk.canChange=false; }
+    renderMineList(); mineMsg('Часът е отказан. Мястото вече е свободно.', true);
     const res = await api({ action:'cancel', phone:mine.phone, code:mine.code, id });
-    await refreshMine(); loadBusy();
-    if(!res.ok) mineMsg(ERR_TXT[res.error]||ERR_TXT.server);
-    else mineMsg('Часът е отказан. Мястото вече е свободно.', true);
+    if(!res.ok){
+      if(bk){ bk.status=prev; } mineMsg(ERR_TXT[res.error]||ERR_TXT.server);
+      refreshMine(); return;
+    }
+    saveMineCache(); loadBusy(true);
   };
 }
 /* Подготвя записването със същата услуга, добавки и бръснар */
@@ -1231,7 +1292,7 @@ function say(text, who='bot', book=false){
 function answer(text){
   say(text,'me');
   const hit = FAQ.find(f=>f.k.test(text));
-  setTimeout(()=> say(hit?hit.a():'За това най-бързо ще ти отговорят Абуди (0877 259 332) или Сашко (0885 745 046). Или директно запази час:', 'bot', true), 350);
+  setTimeout(()=> say(hit?hit.a():'За това най-бързо ще ти отговорят Абуди (0877 259 332) или Сашко (0885 745 046). Или директно запази час:', 'bot', true), 120);
 }
 $('#chatChips').innerHTML = FAQ.map(f=>`<button type="button">${f.q}</button>`).join('');
 $('#chatChips').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>answer(FAQ[i].q));
