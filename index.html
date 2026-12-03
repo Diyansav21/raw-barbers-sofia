@@ -201,6 +201,67 @@ details.more .svc{margin-top:6px}
 .summary div span:first-child{color:var(--muted);flex:none}
 .summary div span:last-child{text-align:right}
 
+.top-right{display:flex;align-items:center;gap:16px}
+.top-mine{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);border-radius:22px;color:var(--parch);height:40px;padding:0 14px;cursor:pointer;font-family:var(--display);letter-spacing:.06em;font-size:14px;text-transform:uppercase}
+.top-mine:hover{border-color:var(--brass)}
+.top-mine .ic{width:18px;height:18px;color:var(--brass)}
+.top-mine[hidden]{display:none}
+@media (max-width:699px){.top-mine span{display:none}.top-mine{width:40px;padding:0;justify-content:center}}
+@media (max-width:399px){.top-phone span{display:none}.top-right{gap:10px}.top-phone{width:40px;height:40px;justify-content:center;border:1px solid var(--line);border-radius:50%}}
+.move-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:0 0 16px;padding:12px 14px;border:1px solid var(--brass);border-radius:12px;background:rgba(196,154,85,.1);font-size:15px}
+.move-banner[hidden]{display:none}
+.move-banner button{background:none;border:0;color:var(--brass);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;padding:4px 0}
+.codebox{margin:20px 0 4px;padding:18px;border:1px solid var(--brass);border-radius:14px;background:var(--green);text-align:center}
+.codebox[hidden],.codebox [hidden]{display:none}
+.codebox .code{font-family:var(--display);font-size:46px;letter-spacing:.32em;margin:6px 0 4px;padding-left:.32em;color:var(--parch)}
+.codebox p{font-size:15px;color:var(--parch);opacity:.9;margin:0 0 14px}
+.codebox .btn{margin-top:8px}
+.saved-ok{font-size:14px;color:#9fd8ad;margin:10px 0 0}
+.save-form input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.mine{position:fixed;inset:0;z-index:40;background:rgba(8,7,6,.86);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:16px;overscroll-behavior:contain}
+.mine[hidden]{display:none}
+.mine-card{width:100%;max-width:560px;margin:4vh 0 24px;background:var(--ink);border:1px solid var(--brass);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.mine-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.mine-head h2{font-size:24px;outline:none}
+.mine-x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--parch);cursor:pointer;display:grid;place-items:center}
+.mine-x .ic{width:18px;height:18px}
+.mine-body{padding:18px}
+.mine-body .lead2{color:var(--muted);font-size:15px;margin:0 0 16px}
+.mine-body .help{font-size:14px;color:var(--muted);margin:14px 0 0;text-align:center}
+.mine-body .help a{color:var(--brass)}
+.mine-err{color:#ff9b8f;font-size:15px;margin:0 0 12px}
+.mine-err.ok{color:#9fd8ad}
+.mine-err:empty{display:none}
+.mine-hello{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.mine-hello b{font-family:var(--display);font-weight:500;font-size:20px;letter-spacing:.04em;text-transform:uppercase}
+.mine-hello button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px}
+.mine-sec{font-family:var(--display);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin:22px 0 10px}
+.bk{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--ink-2);margin-bottom:10px}
+.bk.next{border-color:var(--brass)}
+.bk-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.bk-when{font-family:var(--display);font-size:20px;letter-spacing:.03em;text-transform:uppercase;line-height:1.15}
+.bk-when small{display:block;font-family:var(--body);font-size:15px;text-transform:none;letter-spacing:0;color:var(--parch);margin-top:3px}
+.bk-what{font-size:15px;color:var(--muted);margin-top:8px}
+.bk-what b{color:var(--parch);font-weight:500}
+.pill{flex:none;font-family:var(--display);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+.pill.ok{border-color:rgba(120,190,140,.6);color:#9fd8ad}
+.pill.new{border-color:rgba(196,154,85,.7);color:var(--brass)}
+.pill.off{border-color:rgba(255,155,143,.5);color:#ff9b8f}
+.bk-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.bk-actions .btn{flex:1;min-height:44px;font-size:15px;padding:0 12px}
+.bk-actions .btn.warn{border-color:rgba(255,155,143,.45);color:#ffb3aa;background:transparent}
+.bk-confirm{width:100%;font-size:15px;margin:0 0 4px}
+.bk-note{font-size:14px;color:var(--muted);margin-top:10px}
+.bk-note a{color:var(--brass)}
+.bk.past{opacity:.78;padding:12px 14px}
+.bk.past .bk-when{font-size:16px}
+.mine-empty{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center;font-size:15px}
+details.mine-past summary{cursor:pointer;font-family:var(--display);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin:22px 0 10px;list-style:none}
+details.mine-past summary::-webkit-details-marker{display:none}
+details.mine-past summary::after{content:' +'}
+details.mine-past[open] summary::after{content:' −'}
+.mine-spin{display:grid;place-items:center;padding:30px 0;color:var(--muted)}
+[hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .done{text-align:center}
 .done .tick{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:var(--brass);color:var(--ink);display:grid;place-items:center;font-size:32px}
@@ -298,7 +359,10 @@ footer img{width:72px;margin:0 auto 10px;border-radius:50%}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Raw Barbers – начало"><img src="images/logo-160.jpg" alt="" width="44" height="44"><span>Raw Barbers</span></a>
-    <a class="top-phone" href="tel:+359877259332"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>0877 259 332</span></a>
+    <div class="top-right">
+    <button type="button" class="top-mine" id="mineBtn" aria-haspopup="dialog" aria-controls="mine" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Моите часове</span></button>
+    <a class="top-phone" href="tel:+359877259332" aria-label="Обади се: 0877 259 332"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>0877 259 332</span></a>
+    </div>
   </div>
 </header>
 
@@ -342,6 +406,7 @@ footer img{width:72px;margin:0 auto 10px;border-radius:50%}
     <div class="book-card">
       <p class="sr" id="bookStatus" aria-live="polite"></p>
       <ul class="steps" aria-hidden="true"><li></li><li></li><li></li><li></li></ul>
+      <div class="move-banner" id="moveBanner" hidden><span id="moveText"></span><button type="button" id="moveCancel">Откажи преместването</button></div>
 
       <!-- Стъпка 1: Услуга -->
       <div class="step active" data-step="1">
@@ -411,6 +476,23 @@ footer img{width:72px;margin:0 auto 10px;border-radius:50%}
         <div class="tick" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg></div>
         <h3 tabindex="-1">Остава една стъпка</h3>
         <p style="color:var(--muted);margin:0" id="doneMsg"></p>
+        <div class="codebox" id="codeBox" hidden>
+          <div class="codebox-new" id="codeNew">
+            <div class="eyebrow">Твоят личен код</div>
+            <div class="code" id="codeVal" aria-live="polite"></div>
+            <p>С телефона и този код влизаш в <b>„Моите часове“</b> от всяко устройство – виждаш, местиш и отказваш часовете си. На това устройство те помним автоматично.</p>
+            <form id="saveForm" class="save-form" action="#" method="post" autocomplete="on">
+              <label class="sr" for="saveUser">Телефон</label><input id="saveUser" name="username" type="tel" autocomplete="username" tabindex="-1">
+              <label class="sr" for="savePass">Код</label><input id="savePass" name="password" type="password" autocomplete="current-password" tabindex="-1">
+              <button class="btn block" type="submit">Запази в паролите на телефона</button>
+            </form>
+            <button type="button" class="btn ghost block" id="copyCode">Копирай кода</button>
+          </div>
+          <div class="codebox-linked" id="codeLinked" hidden>
+            <p>Този номер вече има профил в Raw Barbers. Часът е добавен към <b>„Моите часове“</b> – влез с телефона и кода си.</p>
+            <button type="button" class="btn ghost block" data-open-mine>Моите часове</button>
+          </div>
+        </div>
         <div class="confirm">
           <a class="btn block" id="smsBtn">Изпрати потвърждение по SMS</a>
           <a class="btn ghost block" id="callBtn"></a>
@@ -503,6 +585,14 @@ footer img{width:72px;margin:0 auto 10px;border-radius:50%}
   </div>
 </section>
 
+<!-- ===== Моите часове (без регистрация: телефон + личен код) ===== -->
+<div class="mine" id="mine" role="dialog" aria-modal="true" aria-labelledby="mineTitle" hidden>
+  <div class="mine-card">
+    <div class="mine-head"><h2 id="mineTitle" tabindex="-1">Моите часове</h2><button type="button" class="mine-x" id="mineClose" aria-label="Затвори"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="mine-body" id="mineBody" aria-live="polite"></div>
+  </div>
+</div>
+
 <footer>
   <img src="images/logo-160.jpg" alt="Raw Barbers лого" width="72" height="72" loading="lazy">
   Raw Barbers · Cuts & Shave · Since 2026<br>ул. „Едуард Генов“ 24, София
@@ -563,20 +653,29 @@ const CONFIG = {
 /* Тук по-късно ще вържем истинското записване (Google Sheets, Viber, система за резервации и т.н.).
    Докато това не е направено, последната стъпка изпраща заявката като SMS към бръснаря. */
 const LIVE = !!CONFIG.bookingUrl;
+let CAN_MINE = false;   // „Моите часове“ – включва се, когато таблицата поддържа профили (v2)
+/* Профил на това устройство: телефон + личен код (localStorage – само за удобство) */
+const PROFILE_KEY = 'rb_profile';
+const getProfile = () => { try{ return JSON.parse(localStorage.getItem(PROFILE_KEY)||'null'); }catch(e){ return null; } };
+const setProfile = p => { try{ p ? localStorage.setItem(PROFILE_KEY, JSON.stringify(p)) : localStorage.removeItem(PROFILE_KEY); }catch(e){} };
+const normPhone = p => { let d=String(p||'').replace(/\D/g,''); if(d.startsWith('00')) d=d.slice(2); if(d.length===10 && d.startsWith('0')) d='359'+d.slice(1); return d; };
+async function api(body){
+  try{
+    const r = await fetch(CONFIG.bookingUrl, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body) });
+    return await r.json();
+  }catch(e){ return { ok:false, error:'network' }; }
+}
 let BOOKED = [];        // заети часове от таблицата: {b:бръснар, d:'2026-12-05', s:'15:00', m:45}
 async function loadBusy(){
   if(!LIVE) return;
   try{
     const r = await fetch(CONFIG.bookingUrl, {cache:'no-store'}); const j = await r.json();
-    if(j.ok){ BOOKED = j.busy||[]; if(typeof renderCal==='function' && document.querySelector('.step[data-step="2"].active')){ renderCal(); renderSlots(); } }
+    if(j.ok){ BOOKED = j.busy||[]; if(j.v>=2 && !CAN_MINE){ CAN_MINE=true; $('#mineBtn').hidden=false; } if(typeof renderCal==='function' && document.querySelector('.step[data-step="2"].active')){ renderCal(); renderSlots(); } }
   }catch(e){ /* без връзка – записването пак проверява на сървъра */ }
 }
 async function sendBooking(booking){
   if(!LIVE){ console.log('ДЕМО записване:', booking); return { ok:true, demo:true }; }
-  try{
-    const r = await fetch(CONFIG.bookingUrl, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(booking) });
-    return await r.json();
-  }catch(e){ return { ok:false, error:'network' }; }
+  return api(booking);
 }
 
 /* ===================== помощни ===================== */
@@ -589,7 +688,7 @@ const DAYS = ['Нд','Пн','Вт','Ср','Чт','Пт','Сб'];
 const DAYS_LONG = ['неделя','понеделник','вторник','сряда','четвъртък','петък','събота'];
 const MONTHS = ['януари','февруари','март','април','май','юни','юли','август','септември','октомври','ноември','декември'];
 
-const state = { service:null, addons:new Set(), barber:'any', day:null, time:null, assigned:null };
+const state = { service:null, addons:new Set(), barber:'any', day:null, time:null, assigned:null, moveFrom:null };
 
 /* ===================== Social proof ===================== */
 (function(){
@@ -725,7 +824,9 @@ function busy(barberId, dayIdx, startMin){
   const d = days[dayIdx];
   if(LIVE){
     const ds = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, e = startMin + CONFIG.slotStep;
-    return BOOKED.some(x=>x.b===barberId && x.d===ds && toMin(x.s) < e && startMin < toMin(x.s) + x.m);
+    const mv = state.moveFrom;   // при преместване собственият стар час не се брои за зает
+    return BOOKED.some(x=>x.b===barberId && x.d===ds && toMin(x.s) < e && startMin < toMin(x.s) + x.m
+      && !(mv && x.b===mv.barberId && x.d===mv.date && x.s===mv.time));
   } const key = `${barberId}${d.getDate()}${d.getMonth()}${startMin}`;
   let h=0; for(const c of key) h=(h*31+c.charCodeAt(0))>>>0;
   return h%100 < 38;
@@ -779,7 +880,12 @@ function go(n){
   if(n===3) $('#sum3').innerHTML = summaryHTML();
 }
 $('#to2').onclick=()=>go(2);
-$('#to3').onclick=()=>go(3);
+$('#to3').onclick=()=>{
+  // попълваме името и телефона от профила на това устройство
+  const p=getProfile();
+  if(p){ if(!$('#name').value) $('#name').value=p.name||''; if(!$('#phone').value) $('#phone').value=p.phone||''; }
+  go(3);
+};
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>go(+b.dataset.back));
 document.querySelectorAll('.steps li')[0].classList.add('on');
 
@@ -811,16 +917,29 @@ $('#form').addEventListener('submit', async e=>{
     date:`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, time:fromMin(state.time),
     duration:t.min, price:t.price, name, phone, note:$('#note').value.trim(),
     barberId:state.assigned, barbers: state.barber==='any' ? CONFIG.barbers.map(b=>b.id) : [state.barber],
-    website:$('#website').value };
+    serviceId:state.service.id, addonIds:[...state.addons], website:$('#website').value };
+  const prof = getProfile();
+  if(prof && normPhone(prof.phone)===normPhone(phone)) booking.code = prof.code;
+  if(state.moveFrom){ booking.moveId = state.moveFrom.id; booking.code = state.moveFrom.code; }
   booking.service = state.service.name + (state.addons.size ? ' + ' + [...state.addons].map(id=>CONFIG.addons.find(a=>a.id===id).name).join(', ') : '');
   const btn=$('#submitBtn'), err=$('#sendErr'); err.style.display='none';
   btn.disabled=true; btn.textContent='Запазваме…';
   const res = await sendBooking(booking);
   btn.disabled=false; btn.textContent=SUBMIT_TXT;
-  if(res.ok){ if(res.barber) state.assigned=res.barber; showDone(booking, name, !res.demo); return; }
+  if(res.ok){
+    if(res.barber) state.assigned=res.barber;
+    if(res.code) setProfile({ phone, code:res.code, name });
+    state.moveFrom=null; $('#moveBanner').hidden=true; $('#phone').readOnly=false; btn.textContent=SUBMIT_TXT;
+    if(mine.code) mine.list=[];   // ще се презареди при следващо отваряне
+    showDone(booking, name, !res.demo, res); return;
+  }
   if(res.error==='taken'){
     $('#takenMsg').hidden=false;
     await loadBusy(); state.time=null; go(2); renderCal(); renderSlots(); return;
+  }
+  if(state.moveFrom){   // при преместване не минаваме на SMS – старият час още стои
+    err.textContent = {late:'До часа остават по-малко от 2 часа – за промяна се обади на 0877 259 332.', badcode:'Кодът не съвпада. Влез отново в „Моите часове“.', locked:'Твърде много опити. Опитай пак след 15 минути.', notfound:'Не намираме стария час. Отвори „Моите часове“ и опитай пак.', data:'Нещо не е наред с данните. Провери ги или ни се обади на 0877 259 332.'}[res.error] || 'Връзката прекъсна. Старият ти час е запазен – опитай пак след малко.';
+    err.style.display='block'; btn.textContent='Премести часа →'; return;
   }
   if(res.error==='network' || res.error==='server'){ showDone(booking, name, false); return; } // резервен вариант: SMS / обаждане
   err.textContent='Нещо не е наред с данните. Провери ги или ни се обади на 0877 259 332.'; err.style.display='block';
@@ -829,10 +948,19 @@ $('#form').addEventListener('submit', async e=>{
 
 /* ===================== Стъпка 4: Благодарим ===================== */
 const icsEsc = t => String(t).replace(/\\/g,'\\\\').replace(/([,;])/g,'\\$1').replace(/\n/g,'\\n');
-function showDone(b, name, saved){
+function showDone(b, name, saved, res){
+  res = res || {};
+  $('#codeBox').hidden = !(saved && (res.code || res.linked));
+  $('#codeNew').hidden = !res.code; $('#codeLinked').hidden = !res.linked || !!res.code;
+  $('.saved-ok')?.remove();
+  if(res.code){
+    $('#codeVal').textContent = res.code;
+    $('#saveUser').value = b.phone; $('#savePass').value = res.code;
+    $('#saveForm').hidden = false;
+  }
   const barber = CONFIG.barbers.find(x=>x.id===state.assigned);
   const nice = barber.phone.replace('+359','0').replace(/(\d{4})(\d{3})(\d{3})/,'$1 $2 $3');
-  $('.step[data-step="4"] h3').textContent = saved ? 'Часът е запазен' : 'Остава една стъпка';
+  $('.step[data-step="4"] h3').textContent = !saved ? 'Остава една стъпка' : res.moved ? 'Часът е преместен' : 'Часът е запазен';
   $('#smsBtn').hidden = !!saved;
   $('#doneMsg').textContent = saved
     ? `Благодарим, ${name}! ${barber.name} те очаква ${dateText()} от ${b.time} ч. Ако нещо се промени, обади се.`
@@ -859,7 +987,197 @@ function showDone(b, name, saved){
   $('#maps').href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent('RAW BARBERS, '+CONFIG.address)}`;
   go(4);
 }
-$('#again').onclick=()=>{ state.time=null; $('#form').reset(); go(1); };
+$('#again').onclick=()=>{ state.time=null; clearMove(); $('#form').reset(); go(1); };
+
+
+/* ===================== Моите часове ===================== */
+const mine = { phone:'', code:'', list:[], name:'' };
+const esc = t => String(t??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const niceDate = iso => { const [y,m,d]=iso.split('-').map(Number); const dt=new Date(y,m-1,d); return `${cap(DAYS_LONG[dt.getDay()])}, ${d} ${MONTHS[m-1]}${y!==new Date().getFullYear()?' '+y:''}`; };
+const barberTel = id => (CONFIG.barbers.find(x=>x.id===id)||CONFIG.barbers[0]).phone;
+const niceTel = tel => tel.replace('+359','0').replace(/(\d{4})(\d{3})(\d{3})/,'$1 $2 $3');
+const ERR_TXT = {
+  badcode:'Телефонът или кодът не съвпадат. Провери ги и опитай пак.',
+  nouser:'Няма записани часове с този телефон. Провери номера или запази първия си час.',
+  locked:'Твърде много грешни опити. Опитай пак след 15 минути или се обади на 0877 259 332.',
+  data:'Въведи телефона и 4-цифрения код.',
+  late:'До часа остават по-малко от 2 часа – за промяна се обади директно на бръснаря.',
+  notfound:'Този час вече не е наличен. Обнових списъка.',
+  network:'Няма връзка. Провери интернета и опитай пак.',
+  server:'Временен проблем. Опитай пак след малко.'
+};
+let mineReturn = null;
+function openMine(){
+  mineReturn = document.activeElement;
+  $('#mine').hidden=false; document.body.style.overflow='hidden';
+  const p=getProfile();
+  if(mine.code && mine.list.length){ renderMineList(); refreshMine(); }
+  else if(mine.code || (p && p.code)){
+    if(!mine.code) Object.assign(mine, { phone:p.phone, code:p.code, name:p.name||'' });
+    renderMineLoading(); refreshMine(true);
+  }
+  else renderMineLogin();
+  setTimeout(()=>{ const f=$('#mine input'); (f||$('#mineTitle')).focus(); }, 30);
+}
+function closeMine(){
+  $('#mine').hidden=true; document.body.style.overflow='';
+  if(mineReturn && mineReturn.focus && document.contains(mineReturn)) mineReturn.focus({preventScroll:true});
+}
+function renderMineLoading(){ $('#mineBody').innerHTML='<div class="mine-spin">Зареждаме часовете ти…</div>'; }
+function renderMineLogin(msg){
+  const p=getProfile();
+  $('#mineBody').innerHTML = `
+    <p class="lead2">Влез с телефона, с който записваш час, и личния си 4-цифрен код. Без регистрация – телефонът ти може да запомни кода.</p>
+    <p class="mine-err" id="mineErr" role="alert">${esc(msg||'')}</p>
+    <form id="mineLogin" action="#" method="post" autocomplete="on" novalidate>
+      <div class="field"><label for="mPhone">Телефон</label>
+        <input id="mPhone" name="username" type="tel" inputmode="tel" autocomplete="username" placeholder="08X XXX XXXX" value="${esc(p?p.phone:mine.phone)}" required></div>
+      <div class="field"><label for="mCode">Личен код</label>
+        <input id="mCode" name="password" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="current-password" placeholder="••••" required></div>
+      <button class="btn block" type="submit" id="mineGo">Влез</button>
+    </form>
+    <p class="help">Кодът получаваш при първото си записване онлайн.<br>Забравил си го? Обади се на <a href="tel:+359877259332">0877 259 332</a> – ще ти го кажем.</p>
+    <p class="help"><a href="#book" data-mine-book>Още нямаш час? Запази сега</a></p>`;
+  $('#mineLogin').onsubmit = async e=>{
+    e.preventDefault();
+    const phone=$('#mPhone').value.trim(), code=$('#mCode').value.replace(/\D/g,'');
+    if(!phoneOk(phone)){ $('#mineErr').textContent='Въведи валиден телефон, например 0888 123 456.'; $('#mPhone').focus(); return; }
+    if(code.length!==4){ $('#mineErr').textContent='Кодът е 4 цифри.'; $('#mCode').focus(); return; }
+    const btn=$('#mineGo'); btn.disabled=true; btn.textContent='Влизаме…'; $('#mineErr').textContent='';
+    const res = await api({ action:'mine', phone, code });
+    btn.disabled=false; btn.textContent='Влез';
+    if(!res.ok){ $('#mineErr').textContent = ERR_TXT[res.error]||ERR_TXT.server; return; }
+    Object.assign(mine, { phone, code, list:res.list||[], name:res.name||'' });
+    setProfile({ phone, code, name:mine.name });
+    if(window.PasswordCredential){ try{ navigator.credentials.store(new PasswordCredential({ id:phone, password:code, name:'Raw Barbers' })).catch(()=>{}); }catch(_){} }
+    renderMineList(); $('#mineTitle').focus();
+  };
+  bindMineBook();
+}
+async function refreshMine(first){
+  const res = await api({ action:'mine', phone:mine.phone, code:mine.code });
+  if(res.ok){ mine.list=res.list||[]; mine.name=res.name||mine.name; setProfile({ phone:mine.phone, code:mine.code, name:mine.name }); renderMineList(); return true; }
+  if(['badcode','nouser'].includes(res.error)){ setProfile(null); Object.assign(mine,{code:'',list:[]}); renderMineLogin('Влез отново с телефона и кода си.'); return false; }
+  if(first) renderMineLogin(ERR_TXT[res.error]||ERR_TXT.server); else mineMsg(ERR_TXT[res.error]||ERR_TXT.server);
+  return false;
+}
+function mineMsg(text, ok){ const e=$('#mineErr'); if(e){ e.classList.toggle('ok',!!ok); e.textContent=text; } }
+function pillFor(b, upcoming){
+  if(b.status==='Отменен') return '<span class="pill off">Отменен</span>';
+  if(b.status==='Преместен') return '<span class="pill off">Преместен</span>';
+  if(b.status==='Не дойде') return '<span class="pill off">Пропуснат</span>';
+  if(!upcoming) return '<span class="pill">Минал</span>';
+  if(b.status==='Потвърден') return '<span class="pill ok">Потвърден</span>';
+  return '<span class="pill new">Запазен</span>';
+}
+function renderMineList(){
+  const d0=new Date(), nowIso=`${d0.getFullYear()}-${pad(d0.getMonth()+1)}-${pad(d0.getDate())} ${pad(d0.getHours())}:${pad(d0.getMinutes())}`;
+  const key = b => `${b.date} ${b.time}`;
+  const active = b => !['Отменен','Преместен'].includes(b.status);
+  const up = mine.list.filter(b=>active(b) && key(b)>=nowIso).sort((a,b)=>key(a)<key(b)?-1:1);
+  const past = mine.list.filter(b=>!(active(b) && key(b)>=nowIso)).sort((a,b)=>key(a)<key(b)?1:-1);
+  const card = (b,i,isUp) => `
+    <div class="bk${isUp?(i===0?' next':''):' past'}" data-id="${esc(b.id)}">
+      <div class="bk-top"><div class="bk-when">${esc(niceDate(b.date))}<small>${esc(b.time)}${/^\d\d:\d\d$/.test(b.end||'')?' – '+esc(b.end):''} ч. · при ${esc(b.barber)}</small></div>${pillFor(b,isUp)}</div>
+      <div class="bk-what"><b>${esc(b.service)}</b>${b.price?` · ${esc(b.price)} €`:''}</div>
+      ${isUp ? (b.canChange
+        ? `<div class="bk-actions"><button type="button" class="btn ghost" data-move="${esc(b.id)}">Премести</button><button type="button" class="btn ghost warn" data-cancel="${esc(b.id)}">Откажи</button></div>`
+        : `<div class="bk-note">За промяна на този час се обади на ${esc(b.barber)}: <a href="tel:${barberTel(b.barberId)}">${niceTel(barberTel(b.barberId))}</a></div>`)
+      : (b.svc && b.svc.s ? `<div class="bk-actions"><button type="button" class="btn ghost" data-again="${esc(b.id)}">Запази същото пак</button></div>` : '')}
+    </div>`;
+  $('#mineBody').innerHTML = `
+    <div class="mine-hello"><b>${mine.name?'Здравей, '+esc(mine.name.split(' ')[0]):'Здравей'}</b><button type="button" id="mineOut">Изход</button></div>
+    <p class="mine-err" id="mineErr" role="alert"></p>
+    <a href="#book" class="btn block" data-mine-book>Запази нов час</a>
+    <div class="mine-sec">Предстоящи</div>
+    ${up.length ? up.map((b,i)=>card(b,i,true)).join('') : '<div class="mine-empty">Нямаш предстоящи часове.</div>'}
+    ${past.length ? `<details class="mine-past"><summary>Минали и отменени (${past.length})</summary>${past.map((b,i)=>card(b,i,false)).join('')}</details>` : ''}
+    <p class="help">Местене и отказ – до 2 часа преди часа.</p>`;
+  $('#mineOut').onclick=()=>{ setProfile(null); Object.assign(mine,{phone:'',code:'',list:[],name:''}); renderMineLogin(); $('#mPhone').focus(); };
+  $('#mineBody').querySelectorAll('[data-cancel]').forEach(btn=>btn.onclick=()=>askCancel(btn.dataset.cancel));
+  $('#mineBody').querySelectorAll('[data-move]').forEach(btn=>btn.onclick=()=>startMove(mine.list.find(b=>b.id===btn.dataset.move)));
+  $('#mineBody').querySelectorAll('[data-again]').forEach(btn=>btn.onclick=()=>bookAgain(mine.list.find(b=>b.id===btn.dataset.again)));
+  bindMineBook();
+}
+function bindMineBook(){
+  $('#mineBody').querySelectorAll('[data-mine-book]').forEach(a=>a.onclick=e=>{ e.preventDefault(); clearMove(); closeMine(); go(1); });
+}
+function askCancel(id){
+  const box=$(`.bk[data-id="${CSS.escape(id)}"] .bk-actions`); if(!box) return;
+  box.innerHTML = `<p class="bk-confirm">Да откажа ли този час?</p>
+    <button type="button" class="btn ghost warn" data-yes>Да, откажи</button><button type="button" class="btn ghost" data-no>Не</button>`;
+  box.querySelector('[data-no]').onclick=()=>renderMineList();
+  const yes=box.querySelector('[data-yes]'); yes.focus();
+  yes.onclick=async()=>{
+    yes.disabled=true; yes.textContent='Отказваме…';
+    const res = await api({ action:'cancel', phone:mine.phone, code:mine.code, id });
+    await refreshMine(); loadBusy();
+    if(!res.ok) mineMsg(ERR_TXT[res.error]||ERR_TXT.server);
+    else mineMsg('Часът е отказан. Мястото вече е свободно.', true);
+  };
+}
+/* Подготвя записването със същата услуга, добавки и бръснар */
+function prefillFrom(b){
+  const svc=(b.svc&&b.svc.s)||'';
+  const btn = svc && document.querySelector(`[data-svc="${CSS.escape(svc)}"]`);
+  state.addons.clear(); document.querySelectorAll('#addons input').forEach(i=>i.checked=false);
+  if(btn){
+    const det=btn.closest('details'); if(det) det.open=true;
+    btn.click();
+    ((b.svc&&b.svc.a)||[]).forEach(id=>{ const i=$(`#addons input[value="${CSS.escape(id)}"]`); if(i && !i.closest('label').hidden){ i.checked=true; state.addons.add(id); } });
+    updateTotal();
+  }
+  const bb=document.querySelector(`[data-barber="${CSS.escape(b.barberId)}"]`); if(bb) bb.click();
+  state.day=null; state.time=null;
+  $('#name').value = mine.name || $('#name').value; $('#phone').value = mine.phone;
+  return !!btn;
+}
+function startMove(b){
+  if(!b) return;
+  state.moveFrom = { id:b.id, code:mine.code, barberId:b.barberId, date:b.date, time:b.time };
+  const ok = prefillFrom(b);
+  $('#moveText').innerHTML = `Преместваш часа си от <b>${esc(niceDate(b.date))}, ${esc(b.time)} ч.</b> при ${esc(b.barber)}. Избери нов ден и час.`;
+  $('#moveBanner').hidden=false; $('#phone').readOnly=true;
+  $('#submitBtn').textContent='Премести часа →';
+  closeMine(); go(ok?2:1);
+  if(ok){ renderCal(); renderSlots(); }
+}
+function clearMove(){
+  if(!state.moveFrom) return;
+  state.moveFrom=null; $('#moveBanner').hidden=true; $('#phone').readOnly=false; $('#submitBtn').textContent=SUBMIT_TXT;
+  if(state.day!==null){ renderCal(); renderSlots(); }
+}
+function bookAgain(b){ clearMove(); const ok=prefillFrom(b); closeMine(); go(ok?2:1); if(ok){ renderCal(); renderSlots(); } }
+$('#moveCancel').onclick=()=>{ clearMove(); openMine(); };
+$('#mineBtn').onclick=openMine;
+$('#mineClose').onclick=closeMine;
+$('#mine').addEventListener('click',e=>{ if(e.target.id==='mine') closeMine(); });
+document.addEventListener('keydown',e=>{
+  if($('#mine').hidden) return;
+  if(e.key==='Escape') closeMine();
+  if(e.key==='Tab'){   // фокусът остава в прозореца
+    const f=[...$('#mine').querySelectorAll('button:not([disabled]),a[href],input,summary')].filter(x=>x.offsetParent);
+    if(!f.length) return;
+    if(e.shiftKey && document.activeElement===f[0]){ e.preventDefault(); f[f.length-1].focus(); }
+    else if(!e.shiftKey && document.activeElement===f[f.length-1]){ e.preventDefault(); f[0].focus(); }
+  }
+});
+document.querySelectorAll('[data-open-mine]').forEach(b=>b.onclick=openMine);
+// Запазване на кода в паролите на телефона (iPhone „Пароли“, Google Password Manager)
+$('#saveForm').onsubmit = e=>{
+  e.preventDefault();
+  const id=$('#saveUser').value, pw=$('#savePass').value;
+  if(window.PasswordCredential){ try{ navigator.credentials.store(new PasswordCredential({ id, password:pw, name:'Raw Barbers' })).catch(()=>{}); }catch(_){} }
+  $('#saveForm').hidden=true;   // Safari предлага запазване, когато формата се изпрати и изчезне
+  const ok=document.createElement('p'); ok.className='saved-ok'; ok.setAttribute('role','status');
+  ok.textContent='Ако телефонът попита дали да запази паролата – натисни „Запази“. На това устройство кодът вече е запомнен.';
+  $('#saveForm').after(ok);
+};
+$('#copyCode').onclick=async()=>{
+  const t=$('#codeVal').textContent;
+  try{ await navigator.clipboard.writeText(t); $('#copyCode').textContent='Копирано'; }catch(_){ $('#copyCode').textContent='Кодът е '+t; }
+  setTimeout(()=>$('#copyCode').textContent='Копирай кода',2500);
+};
 
 /* ===================== Екип ===================== */
 $('#teamList').innerHTML = CONFIG.barbers.map(b=>`<div class="member"><img src="${b.photo}" alt="${b.name}, бръснар в Raw Barbers" loading="lazy"><div><h3>${b.name}</h3><p>${b.spec||'Бръснар в Raw Barbers'}</p><a href="#book" data-pick="${b.id}">Запази при ${b.name} →</a></div></div>`).join('');
@@ -894,6 +1212,7 @@ const FAQ = [
   { q:'Работно време', k:/време|отворен|работ|кога/i, a:()=> `Работим всеки ден от ${CONFIG.open} до ${CONFIG.close}.` },
   { q:'Паркиране', k:/паркир|кола|паркинг/i, a:()=> CONFIG.parking || 'За паркирането най-бързо ще ти кажат Абуди (0877 259 332) или Сашко (0885 745 046).' },
   { q:'Къде сте?', k:/къде|адрес|намир|упътв/i, a:()=> `${CONFIG.address}. Карта и упътване има в секцията „Как да ни намериш“ най-долу.` },
+  { q:'Промяна или отказ', k:/отказ|отмен|премест|промен|моите|код/i, a:()=> CAN_MINE ? 'Отвори „Моите часове“ (иконата с човече горе) и влез с телефона и личния си код – там местиш или отказваш час до 2 часа преди него. Забравил си кода? Обади се на 0877 259 332.' : 'Обади се на Абуди (0877 259 332) или Сашко (0885 745 046) поне 2 часа преди часа.' },
   { q:'Какъв стил да избера?', k:/стил|fade|прическ|препоръч/i, a:()=> 'Ако искаш чист и модерен вид, пробвай подстригване с преливане (fade). За пълна визия най-избиран е пакетът „Подстригване + брада“.' },
 ];
 const log=$('#chatLog');
