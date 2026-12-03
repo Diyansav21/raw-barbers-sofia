@@ -21,22 +21,100 @@ function sheet_() {
   let sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME, 0);
-    sh.getRange(1, 1, 1, HEAD.length).setValues([HEAD]).setFontWeight('bold').setBackground('#1F3A2E').setFontColor('#EFE4CF');
-    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, HEAD.length).setValues([HEAD]);
     sh.getRange('A:Z').setNumberFormat('@'); // всичко като текст – Google да не „поправя“ дати и телефони
-    sh.getRange(2, C.status, sh.getMaxRows() - 1, 1).setDataValidation(
-      SpreadsheetApp.newDataValidation().requireValueInList(STATUSES, true).build());
-    sh.hideColumns(C.start, 3);
-    [60, 95, 60, 60, 90, 140, 130, 260, 70, 220, 105, 140].forEach((w, i) => sh.setColumnWidth(i + 1, w));
     const s1 = ss.getSheetByName('Sheet1') || ss.getSheetByName('Лист1');
     if (s1 && s1.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(s1);
+  }
+  if (sh.getRange('A1').getNote() !== STYLE_VER) {
+    try { style_(ss, sh); } catch (err) { console.error('Оформление: ' + err); } // оформлението никога не спира записването
   }
   return sh;
 }
 
+/* ===================== Оформление ===================== */
+const STYLE_VER = 'стил v2';
+const UPCOMING = 'Предстоящи';
+const COL = {
+  green: '#1F3A2E', cream: '#EFE4CF', brass: '#C49A55',
+  dayA: '#FFFFFF', dayB: '#F6F1E6', today: '#FFF3CD', line: '#E2DACB', muted: '#9AA0A6'
+};
+// [ширина, подравняване] за колони A..L
+const WIDTHS = [[48, 'center'], [92, 'center'], [62, 'center'], [62, 'center'], [92, 'center'], [150, 'left'],
+  [125, 'left'], [250, 'left'], [70, 'center'], [210, 'left'], [112, 'center'], [125, 'center']];
+
+/** Еднакъв вид за „Записвания“ и „Предстоящи“ (колоните са същите A–M) */
+function look_(sh, isMain) {
+  const rows = Math.max(sh.getMaxRows(), 1000);
+  if (sh.getMaxRows() < rows) sh.insertRowsAfter(sh.getMaxRows(), rows - sh.getMaxRows());
+  const head = sh.getRange(1, 1, 1, 12);
+  head.setBackground(COL.green).setFontColor(COL.cream).setFontWeight('bold').setFontSize(11)
+    .setHorizontalAlignment('center').setVerticalAlignment('middle');
+  sh.setRowHeight(1, 38);
+  sh.setFrozenRows(1);
+  const body = sh.getRange(2, 1, rows - 1, 12);
+  body.setFontFamily('Roboto').setFontSize(11).setVerticalAlignment('middle').setFontColor('#202124')
+    .setWrapStrategy(SpreadsheetApp.WrapStrategy.CLIP)
+    .setBorder(null, null, true, null, null, true, COL.line, SpreadsheetApp.BorderStyle.SOLID);
+  sh.setRowHeights(2, rows - 1, 32);
+  WIDTHS.forEach(([w, a], i) => { sh.setColumnWidth(i + 1, w); sh.getRange(2, i + 1, rows - 1, 1).setHorizontalAlignment(a); });
+  sh.getRange(2, 3, rows - 1, 1).setFontWeight('bold').setFontSize(12);   // Час
+  sh.getRange(2, 6, rows - 1, 1).setFontWeight('bold');                   // Клиент
+  sh.getRange(2, 8, rows - 1, 1).setWrapStrategy(SpreadsheetApp.WrapStrategy.WRAP); // Услуга
+  sh.getRange(2, 10, rows - 1, 1).setWrapStrategy(SpreadsheetApp.WrapStrategy.WRAP).setFontColor('#5F6368'); // Бележка
+  sh.getRange(2, 12, rows - 1, 1).setFontSize(9).setFontColor(COL.muted); // Записан на
+  if (sh.getMaxColumns() >= 13) sh.hideColumns(13, Math.min(3, sh.getMaxColumns() - 12));
+
+  const all = sh.getRange(2, 1, rows - 1, 12);
+  const R = () => SpreadsheetApp.newConditionalFormatRule();
+  const day = 'IFERROR(DATEVALUE(LEFT($M2,10)),0)';
+  const rules = [
+    // Отменен – сиво и задраскано
+    R().whenFormulaSatisfied('=$K2="Отменен"').setBackground('#F1F3F4').setFontColor(COL.muted).setStrikethrough(true).setRanges([all]).build(),
+    // Бръснари – цветен „етикет“
+    R().whenTextEqualTo('Абуди').setBackground('#DCE8F7').setFontColor('#174EA6').setBold(true).setRanges([sh.getRange(2, 5, rows - 1, 1)]).build(),
+    R().whenTextEqualTo('Сашко').setBackground('#F9E2CF').setFontColor('#8A3B0F').setBold(true).setRanges([sh.getRange(2, 5, rows - 1, 1)]).build(),
+    // Статус
+    R().whenTextEqualTo('Нов').setBackground('#FFE9A8').setFontColor('#6B4E00').setBold(true).setRanges([sh.getRange(2, 11, rows - 1, 1)]).build(),
+    R().whenTextEqualTo('Потвърден').setBackground('#CDEBD6').setFontColor('#0D652D').setBold(true).setRanges([sh.getRange(2, 11, rows - 1, 1)]).build(),
+    R().whenTextEqualTo('Дошъл').setBackground('#1F3A2E').setFontColor('#EFE4CF').setBold(true).setRanges([sh.getRange(2, 11, rows - 1, 1)]).build(),
+    R().whenTextEqualTo('Не дойде').setBackground('#F6D3D3').setFontColor('#A3272B').setBold(true).setRanges([sh.getRange(2, 11, rows - 1, 1)]).build(),
+    // Минали дни – бледо
+    R().whenFormulaSatisfied(`=AND($M2<>"",${day}<TODAY())`).setFontColor(COL.muted).setBackground('#FAFAFA').setRanges([all]).build(),
+    // Днес – топъл жълт ред
+    R().whenFormulaSatisfied(`=${day}=TODAY()`).setBackground(COL.today).setRanges([all]).build(),
+    // Редуване по дни – всеки ден е отделен блок
+    R().whenFormulaSatisfied(`=AND($M2<>"",ISODD(${day}))`).setBackground(COL.dayB).setRanges([all]).build()
+  ];
+  sh.setConditionalFormatRules(rules);
+  if (isMain) {
+    sh.getRange(2, C.status, rows - 1, 1).setDataValidation(
+      SpreadsheetApp.newDataValidation().requireValueInList(STATUSES, true).setAllowInvalid(false).build());
+  }
+}
+
+function style_(ss, sh) {
+  look_(sh, true);
+  sh.setTabColor(COL.brass);
+  // Лист „Предстоящи“ – само днешните и бъдещите неотменени часове, подредени по време (само за четене)
+  let up = ss.getSheetByName(UPCOMING);
+  if (!up) up = ss.insertSheet(UPCOMING, 0);
+  up.clear();
+  up.getRange(1, 1, 1, 13).setValues([HEAD.slice(0, 13)]);
+  const S = `'${SHEET_NAME}'!`;
+  up.getRange('A2').setFormula(
+    `=IFERROR(SORT(FILTER(${S}A2:M, ${S}M2:M<>"", IFERROR(DATEVALUE(LEFT(${S}M2:M,10)),0)>=TODAY(), ${S}K2:K<>"Отменен"), 13, TRUE), "Няма предстоящи часове")`);
+  look_(up, false);
+  up.setTabColor(COL.green);
+  up.getRange('L1').setNote('Статусът се сменя в лист „Записвания“.');
+  ss.setActiveSheet(up); ss.moveActiveSheet(1);
+  sh.getRange('A1').setNote(STYLE_VER);
+}
+
 /** Еднократно: пусни тази функция от редактора, за да се създаде листът и да дадеш разрешения. */
 function setup() {
-  sheet_();
+  const sh = sheet_();
+  style_(SpreadsheetApp.getActive(), sh); // прилага оформлението отново
 }
 
 const json_ = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
