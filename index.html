@@ -680,10 +680,10 @@ const BUSY_KEY='rb_busy';
 let busyAt=0, busyReq=null;
 function applyBusy(j){
   BOOKED = j.busy||[];
-  if(j.v>=2 && !CAN_MINE){ CAN_MINE=true; $('#mineBtn').hidden=false; setTimeout(prefetchMine, 0); }
+  if(j.v>=2){ const mb=document.getElementById('mineBtn'); if(mb) mb.hidden=false; if(!CAN_MINE){ CAN_MINE=true; setTimeout(prefetchMine, 0); } }
   if(typeof renderCal==='function' && state.day!==null && document.querySelector('.step[data-step="2"].active')){ renderCal(); renderSlots(); }
 }
-try{ const c=JSON.parse(localStorage.getItem(BUSY_KEY)||'null'); if(LIVE && c && Date.now()-c.t<6*3600e3) applyBusy(c.j); }catch(e){}
+try{ const c=JSON.parse(localStorage.getItem(BUSY_KEY)||'null'); if(LIVE && c && Date.now()-c.t<6*3600e3){ BOOKED=c.j.busy||[]; setTimeout(()=>{ try{ applyBusy(c.j); }catch(e){} }, 0); } }catch(e){}
 function loadBusy(force){
   if(!LIVE) return Promise.resolve();
   if(!force && Date.now()-busyAt<20000) return busyReq||Promise.resolve();
