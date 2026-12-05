@@ -36,7 +36,7 @@ const HELP = 'Нов час на ръка: избери Дата, после Ч�
 // Колони в листа на бръснаря (1 = A)
 const HEAD = ['📅 Дата', 'Час', 'Мин', 'Клиент', 'Телефон', 'Услуга', 'Цена €', 'Бележка', 'Статус', 'Източник', 'Код', 'Записан на', '_id', '_svc'];
 const C = { date: 1, time: 2, min: 3, name: 4, phone: 5, service: 6, price: 7, note: 8, status: 9, source: 10, code: 11, created: 12, id: 13, svc: 14 };
-const VERSION = 'v6';
+const VERSION = 'v7';
 const UPCOMING = 'Предстоящи';
 const OLD_SHEET = 'Записвания', OLD_RENAMED = 'Стари записвания';
 const COL = { green: '#1F3A2E', cream: '#EFE4CF', brass: '#C49A55', dayB: '#F6F1E6', today: '#FFF3CD', line: '#E2DACB', muted: '#9AA0A6' };
@@ -91,6 +91,7 @@ function bust_() { cache_().removeAll(['busy', 'recs']); }
 /** Всяка ръчна промяна в таблицата: кешът се чисти, празните полета се попълват и „Предстоящи“ се обновява */
 function onEdit(e) {
   bust_();
+  READY = true;   // при редакция листовете вече съществуват – не пускаме тежкото оформяне (простите тригери имат 30 сек.)
   try {
     const sh = e && e.range ? e.range.getSheet() : null;
     if (!sh || Object.values(BARBERS).indexOf(sh.getName()) < 0) return;
@@ -113,12 +114,13 @@ const timeRule_ = list => DV_().requireValueInList(list.length ? list : ['ням
  */
 function guard_(sh, row, rows, col) {
   const r0 = Math.max(row, 2), n = Math.min(row + rows, sh.getLastRow() + 1) - r0;
-  if (n < 1 || n > 50) return;
+  if (n < 1 || n > 400) return;
   const bid = Object.keys(BARBERS).find(id => BARBERS[id] === sh.getName());
   const today = nowText_().slice(0, 10), nowMin = toMin_(nowText_().slice(11, 16));
-  const mine = recs_().filter(x => x.bid === bid && isActive_(x));
+  const mine = sheetRecs_(sh, bid).filter(isActive_);
+  const block = sh.getRange(r0, 1, n, C.status).getValues();
   for (let r = r0; r < r0 + n; r++) {
-    const v = sh.getRange(r, 1, 1, C.status).getValues()[0];
+    const v = block[r - r0];
     const date = dateKey_(v[C.date - 1]), time = timeKey_(v[C.time - 1]);
     const min = Number(String(v[C.min - 1]).replace(/\D/g, '')) || 30;
     const cell = sh.getRange(r, C.time);
@@ -164,10 +166,22 @@ function autofill_(sh, row, rows) {
 /** Меню „Raw Barbers“ в таблицата */
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Raw Barbers')
+    .addItem('Обнови свободните часове', 'refreshFree')
     .addItem('Подреди по дата и час', 'sortAll')
     .addItem('Обнови „Предстоящи“', 'refreshUpcoming')
     .addItem('Обнови оформлението', 'setup')
+    .addSeparator()
+    .addItem('Версия ' + VERSION, 'about')
     .addToUi();
+}
+function about() { ss_().toast('Кодът е версия ' + VERSION + '. Заетите часове се махат от менюто „Час“, след като изберете дата.', 'Raw Barbers', 8); }
+/** Ръчно от менюто: преизчислява свободните часове за всички редове на отворения лист */
+function refreshFree() {
+  ensure_();
+  const sh = ss_().getActiveSheet();
+  if (Object.values(BARBERS).indexOf(sh.getName()) < 0) { ss_().toast('Отвори листа на Абуди или Сашко.', 'Raw Barbers', 5); return; }
+  guard_(sh, 2, Math.max(sh.getLastRow() - 1, 1), 0);
+  ss_().toast('Менютата „Час“ показват само свободните часове.', 'Готово', 5);
 }
 function sortAll() { Object.keys(BARBERS).forEach(id => sortSheet_(barberSheet_(id))); refreshUpcoming_(); bust_(); }
 function refreshUpcoming() { refreshUpcoming_(); }
@@ -179,16 +193,21 @@ function ensure_(force) {
   if (READY && !force) return;
   if (!force && cache_().get('ready_' + VERSION)) { READY = true; return; }
   const ss = ss_();
+  let created = false;
   Object.keys(BARBERS).forEach(id => {
-    const sh = ss.getSheetByName(BARBERS[id]) || ss.insertSheet(BARBERS[id]);
-    if (force || sh.getRange('A1').getNote().indexOf(VERSION) < 0) { try { styleBarber_(sh, id); } catch (err) { console.error(err); } }
+    let sh = ss.getSheetByName(BARBERS[id]);
+    if (!sh) { sh = ss.insertSheet(BARBERS[id]); created = true; }
+    if (force || sh.getRange('A1').getNote().indexOf(VERSION) < 0) {
+      try { styleBarber_(sh, id); guard_(sh, 2, Math.max(sh.getLastRow() - 1, 1), 0); } catch (err) { console.error(err); }
+    }
   });
   migrateOld_();
   let up = ss.getSheetByName(UPCOMING);
-  if (!up) up = ss.insertSheet(UPCOMING);
+  if (!up) { up = ss.insertSheet(UPCOMING); created = true; }
   if (force || up.getRange('A1').getNote() !== VERSION) { try { styleUpcoming_(up); } catch (err) { console.error(err); } }
   // ред на листовете: Предстоящи, Абуди, Сашко
-  [UPCOMING, BARBERS.abudi, BARBERS.sashko].forEach((n, i) => { const s = ss.getSheetByName(n); if (s) { ss.setActiveSheet(s); ss.moveActiveSheet(i + 1); } });
+  // ред на листовете (само при създаване, за да не прескача отворения лист): Предстоящи, Абуди, Сашко
+  if (created) [UPCOMING, BARBERS.abudi, BARBERS.sashko].forEach((n, i) => { const s = ss.getSheetByName(n); if (s) { ss.setActiveSheet(s); ss.moveActiveSheet(i + 1); } });
   ['Sheet1', 'Лист1', 'Лист 1'].forEach(n => { const s = ss.getSheetByName(n); if (s && s.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(s); });
   cache_().put('ready_' + VERSION, '1', 21600);
   READY = true;
@@ -255,10 +274,14 @@ function styleBarber_(sh, id) {
 function recs_() {
   ensure_();
   const out = [];
-  Object.keys(BARBERS).forEach(bid => {
-    const sh = ss_().getSheetByName(BARBERS[bid]), n = sh.getLastRow() - 1;
-    if (n < 1) return;
-    sh.getRange(2, 1, n, HEAD.length).getValues().forEach((r, i) => {
+  Object.keys(BARBERS).forEach(bid => { const sh = ss_().getSheetByName(BARBERS[bid]); if (sh) out.push(...sheetRecs_(sh, bid)); });
+  return out;
+}
+/** Редовете на един бръснар */
+function sheetRecs_(sh, bid) {
+  const out = [], n = sh.getLastRow() - 1;
+  if (n < 1) return out;
+  sh.getRange(2, 1, n, HEAD.length).getValues().forEach((r, i) => {
       const date = dateKey_(r[C.date - 1]), time = timeKey_(r[C.time - 1]);
       if (!date || !time) return;                       // празен или непълен ред
       out.push({
@@ -269,7 +292,6 @@ function recs_() {
         status: String(r[C.status - 1]).trim(), code: String(r[C.code - 1]).trim(),
         id: String(r[C.id - 1]).trim(), svc: String(r[C.svc - 1]).trim()
       });
-    });
   });
   return out;
 }
