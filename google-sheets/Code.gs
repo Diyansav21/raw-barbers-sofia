@@ -34,9 +34,9 @@ const SOURCES = ['Сайт', 'Телефон', 'На място', 'Ръчно'];
 const HELP = 'Нов час на ръка: избери Дата, Час и напиши името на клиента.\nУслуга → Мин и Цена се попълват сами.\nЧасът веднага става зает в сайта.\nОтказ: статус „Отменен“ или изтрий реда.';
 
 // Колони в листа на бръснаря (1 = A)
-const HEAD = ['Дата', 'Час', 'Мин', 'Клиент', 'Телефон', 'Услуга', 'Цена €', 'Бележка', 'Статус', 'Източник', 'Код', 'Записан на', '_id', '_svc'];
+const HEAD = ['📅 Дата', 'Час', 'Мин', 'Клиент', 'Телефон', 'Услуга', 'Цена €', 'Бележка', 'Статус', 'Източник', 'Код', 'Записан на', '_id', '_svc'];
 const C = { date: 1, time: 2, min: 3, name: 4, phone: 5, service: 6, price: 7, note: 8, status: 9, source: 10, code: 11, created: 12, id: 13, svc: 14 };
-const VERSION = 'v4';
+const VERSION = 'v5';
 const UPCOMING = 'Предстоящи';
 const OLD_SHEET = 'Записвания', OLD_RENAMED = 'Стари записвания';
 const COL = { green: '#1F3A2E', cream: '#EFE4CF', brass: '#C49A55', dayB: '#F6F1E6', today: '#FFF3CD', line: '#E2DACB', muted: '#9AA0A6' };
@@ -182,7 +182,7 @@ function styleBarber_(sh, id) {
   // падащи менюта – така ръчно вписаният час винаги е в правилния вид
   const DV = () => SpreadsheetApp.newDataValidation();
   const times = []; for (let m = toMin_(OPEN); m < toMin_(CLOSE); m += 15) times.push(hhmm_(m));
-  R(C.date).setDataValidation(DV().requireDate().setAllowInvalid(false).setHelpText('Двоен клик → избери дата от календара').build());
+  R(C.date).setDataValidation(DV().requireDate().setAllowInvalid(false).setHelpText('Двоен клик (на телефона – докосни) → излиза календар').build());
   R(C.time).setDataValidation(DV().requireValueInList(times, true).setAllowInvalid(false).setHelpText('Избери час от списъка').build());
   R(C.min).setDataValidation(DV().requireValueInList(MINUTES, true).setAllowInvalid(true).setHelpText('Колко минути (празно = 30)').build());
   R(C.service).setDataValidation(DV().requireValueInList(SERVICES, true).setAllowInvalid(true).build());
