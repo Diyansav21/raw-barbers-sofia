@@ -31,12 +31,12 @@ const SERVICE_INFO = {
 };
 const SERVICES = Object.keys(SERVICE_INFO);
 const SOURCES = ['Сайт', 'Телефон', 'На място', 'Ръчно'];
-const HELP = 'Нов час на ръка: избери Дата, Час и напиши името на клиента.\nУслуга → Мин и Цена се попълват сами.\nЧасът веднага става зает в сайта.\nОтказ: статус „Отменен“ или изтрий реда.';
+const HELP = 'Нов час на ръка: избери Дата, после Час (показват се само свободните) и напиши името на клиента.\nУслуга → Мин и Цена се попълват сами.\nЧасът веднага става зает в сайта.\nОтказ: статус „Отменен“ или изтрий реда.';
 
 // Колони в листа на бръснаря (1 = A)
 const HEAD = ['📅 Дата', 'Час', 'Мин', 'Клиент', 'Телефон', 'Услуга', 'Цена €', 'Бележка', 'Статус', 'Източник', 'Код', 'Записан на', '_id', '_svc'];
 const C = { date: 1, time: 2, min: 3, name: 4, phone: 5, service: 6, price: 7, note: 8, status: 9, source: 10, code: 11, created: 12, id: 13, svc: 14 };
-const VERSION = 'v5';
+const VERSION = 'v6';
 const UPCOMING = 'Предстоящи';
 const OLD_SHEET = 'Записвания', OLD_RENAMED = 'Стари записвания';
 const COL = { green: '#1F3A2E', cream: '#EFE4CF', brass: '#C49A55', dayB: '#F6F1E6', today: '#FFF3CD', line: '#E2DACB', muted: '#9AA0A6' };
@@ -95,9 +95,55 @@ function onEdit(e) {
     const sh = e && e.range ? e.range.getSheet() : null;
     if (!sh || Object.values(BARBERS).indexOf(sh.getName()) < 0) return;
     autofill_(sh, e.range.getRow(), e.range.getNumRows());
+    guard_(sh, e.range.getRow(), e.range.getNumRows(), e.range.getColumn());
     refreshUpcoming_();
   } catch (err) { console.error(err); }
 }
+/** Всички възможни начални часове (през 15 минути) */
+function allTimes_() { const t = []; for (let m = toMin_(OPEN); m < toMin_(CLOSE); m += 15) t.push(hhmm_(m)); return t; }
+const DV_ = () => SpreadsheetApp.newDataValidation();
+const timeRule_ = list => DV_().requireValueInList(list.length ? list : ['няма свободни'], true).setAllowInvalid(false)
+  .setHelpText('Показват се само свободните часове за този ден').build();
+
+/**
+ * Пази от двойно записване при ръчно вписване:
+ *  • щом е избрана дата, падащото меню „Час“ на реда показва само свободните часове на този бръснар
+ *    (според продължителността на часа и всички останали часове – от сайта и ръчни);
+ *  • ако все пак се избере зает час, той се изчиства и излиза съобщение.
+ */
+function guard_(sh, row, rows, col) {
+  const r0 = Math.max(row, 2), n = Math.min(row + rows, sh.getLastRow() + 1) - r0;
+  if (n < 1 || n > 50) return;
+  const bid = Object.keys(BARBERS).find(id => BARBERS[id] === sh.getName());
+  const today = nowText_().slice(0, 10), nowMin = toMin_(nowText_().slice(11, 16));
+  const mine = recs_().filter(x => x.bid === bid && isActive_(x));
+  for (let r = r0; r < r0 + n; r++) {
+    const v = sh.getRange(r, 1, 1, C.status).getValues()[0];
+    const date = dateKey_(v[C.date - 1]), time = timeKey_(v[C.time - 1]);
+    const min = Number(String(v[C.min - 1]).replace(/\D/g, '')) || 30;
+    const cell = sh.getRange(r, C.time);
+    if (!date) { cell.setDataValidation(timeRule_(allTimes_())); continue; }
+    const others = mine.filter(x => x.date === date && x.row !== r);
+    const clash = t => others.find(x => toMin_(x.time) < toMin_(t) + min && toMin_(t) < toMin_(x.time) + x.min);
+    const free = date < today ? allTimes_() : allTimes_().filter(t =>
+      toMin_(t) + min <= toMin_(CLOSE) && !(date === today && toMin_(t) <= nowMin) && !clash(t));
+    cell.setDataValidation(timeRule_(free));
+    const st = String(v[C.status - 1]).trim();
+    const hit = time && INACTIVE.indexOf(st) < 0 && date >= today ? clash(time) : null;
+    if (hit) {
+      const who = `${hit.time}–${hhmm_(toMin_(hit.time) + hit.min)}${hit.name ? ' (' + hit.name + ')' : ''}`;
+      if (col === C.time || col === C.date) {
+        cell.setValue('');
+        cell.setNote('Часът беше зает: ' + who + '. Избери свободен час от списъка.');
+        ss_().toast(`${time} е зает при ${BARBERS[bid]}: ${who}. Избери друг час.`, 'Зает час', 8);
+      } else {
+        cell.setNote('⚠ Застъпва се с ' + who);
+        ss_().toast(`Часът ${time} вече се застъпва с ${who}. Смени часа.`, 'Застъпване', 8);
+      }
+    } else if (cell.getNote()) cell.setNote('');
+  }
+}
+
 /** Ръчно вписан ред: услуга → минути и цена; нов час → статус „Потвърден“ и източник „Ръчно“ */
 function autofill_(sh, row, rows) {
   const r0 = Math.max(row, 2), n = Math.min(row + rows, sh.getLastRow() + 1) - r0;
@@ -180,8 +226,7 @@ function styleBarber_(sh, id) {
   sh.hideColumns(C.id, 2);
 
   // падащи менюта – така ръчно вписаният час винаги е в правилния вид
-  const DV = () => SpreadsheetApp.newDataValidation();
-  const times = []; for (let m = toMin_(OPEN); m < toMin_(CLOSE); m += 15) times.push(hhmm_(m));
+  const DV = DV_, times = allTimes_();
   R(C.date).setDataValidation(DV().requireDate().setAllowInvalid(false).setHelpText('Двоен клик (на телефона – докосни) → излиза календар').build());
   R(C.time).setDataValidation(DV().requireValueInList(times, true).setAllowInvalid(false).setHelpText('Избери час от списъка').build());
   R(C.min).setDataValidation(DV().requireValueInList(MINUTES, true).setAllowInvalid(true).setHelpText('Колко минути (празно = 30)').build());
